@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the evaluation records."
+title: "Whole-book streaming with 2 KiB of recurrent history"
+type: dataset
+authors:
+  - name: "吉林省白月壤科技有限公司"
+  - name: "白月壤Ωlab研究团队"
+  - family-names: "林"
+    given-names: "义德"
