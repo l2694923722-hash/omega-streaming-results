@@ -2,7 +2,7 @@
 
 Jilin WhiteMoonsoil Technology Co., Ltd. · WhiteMoonsoil Ω Lab Research Team · Yide Lin
 
-Omega-1B scored 14,772,536 native tokens across all 100 PG-19 test books. The longest contained 1,667,685 tokens without an internal reset. Each stream retained 2,048 bytes of history. On 381,845 WikiText-103 targets, corpus perplexity was 104.92 with resets every 256 inputs and 102.53 with continuous state. All 61 articles reaching a reset improved; the 43-token article tied.
+Ω-1B was pretrained on a total of 2 billion tokens. This is a severely limited pretraining budget for a 1-billion-parameter language model. The streaming results reported here are from that checkpoint. Omega-1B scored 14,772,536 native tokens across all 100 PG-19 test books. The longest contained 1,667,685 tokens without an internal reset. Each stream retained 2,048 bytes of history. On 381,845 WikiText-103 targets, corpus perplexity was 104.92 with resets every 256 inputs and 102.53 with continuous state. All 61 articles reaching a reset improved; the 43-token article tied.
 
 At a 1,536-native-token prompt on a laptop RTX 5070 Ti, peak PyTorch allocation was 1.915 GiB for Omega and 2.117 GiB for Pythia-1B step1000. History alone was 2 KiB and 192 MiB respectively. Each tokenizer covered a different byte count.
 
