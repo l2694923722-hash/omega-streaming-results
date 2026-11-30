@@ -1,3 +1,13 @@
+# Numeric retrieval on the same 96 prompts: 7 correct at 4 KiB, 93 at 16 KiB
+
+The WhiteMoonsoil Ω streaming system read multiple key–value records and returned the number for the requested key. Both configurations used the same fixed layout. The per-stream history budgets exclude model weights and temporary working memory.
+
+We fixed both configurations before generating 32 prompts per seed (43, 44, 45) for RULER `niah_multikey_2` at nominal length 8,192. Both configurations answered 7 prompts correctly, only the 16 KiB configuration answered another 86 correctly, and both missed 3. In the chart below, each cell represents one prompt. Green indicates a hit and gray a miss.
+
+[Per-prompt results and shard hashes](capacity-96.json). A hit requires the reference decimal string, including any leading zeros, to appear among the decimal strings in the response.
+
+---
+
 # 同样 96 道数字检索题，每路历史从 4 KiB 增至 16 KiB，答对数从 7 增至 93
 
 白月壤 Ω 流式系统读取含有多组键值的输入，按问题指定的键返回数字。两档配置使用同一固定布局和相同的 96 道题。4 KiB 与 16 KiB 指每路历史预算，权重和临时工作内存另计。
