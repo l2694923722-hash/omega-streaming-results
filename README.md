@@ -29,3 +29,12 @@ Run `python check_stream.py` from this directory. For intervention counts and in
 ## Links
 
 [Research note (Chinese)](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html) | [Archived data and citation (Zenodo)](https://doi.org/10.5281/zenodo.24652727)
+
+
+## A billion-parameter language model with 8 bytes of dynamic state per stream
+
+Omega-1B retained 8 bytes of dynamic state per stream and continued next-token scoring after reading 4,096 tokens of book text. Target BPB was 3.4501 at 8 bytes, 1.7702 at the original 2,048 bytes, and 4.0584 with state reset to zero at every step. At 384 bytes, BPB increased by 2.1–2.6% across the two panels.
+
+[Technical note](https://doi.org/10.5281/zenodo.24754694) · [2 KiB streaming report](https://doi.org/10.5281/zenodo.24692022) · [GDHT Formal Studies](https://doi.org/10.5281/zenodo.24737129) · [Company report](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html)
+
+[Results table](state-compression/README.md)
