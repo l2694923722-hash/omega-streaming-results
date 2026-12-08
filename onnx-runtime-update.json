@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-08",
+  "checkpoint_continuation_tokens": 5000000000,
+  "per_stream_bf16_history_bytes": 2048,
+  "shared_calibration_table_bytes": 67108864,
+  "cpu_threads": 2,
+  "onnxruntime": "1.32.0",
+  "timed_steps_per_condition": 48,
+  "step_median_ms": {
+    "1": {
+      "original": 143.85399999810033,
+      "lookup": 61.565950003569014
+    },
+    "4": {
+      "original": 212.4656000014511,
+      "lookup": 90.4652499993972
+    }
+  },
+  "second_run_median_ms": {
+    "1": {
+      "lookup": 65.21910000083153,
+      "calibrated": 64.55445000028703
+    },
+    "4": {
+      "lookup": 577.5747000043339,
+      "calibrated": 611.0565499984659
+    }
+  },
+  "original_external_weights_bytes": 4013924352,
+  "optimized_external_weights_bytes": 1926565888,
+  "original_vs_optimized": {
+    "original": 1.575589341847395,
+    "lookup": 1.575589341847395,
+    "max_logit_abs": 0.0,
+    "identical_top1": 947,
+    "tokens": 947,
+    "changed_state_elements": 0,
+    "state_elements": 969728
+  },
+  "panels": {
+    "historic": {
+      "books": 12,
+      "target_bytes": 2956,
+      "target_tokens": 947,
+      "original_bpb": 1.5755893418473954,
+      "calibrated_bpb": 1.5474723426389954,
+      "frequency_control_bpb": 1.5666634086882385,
+      "books_improved": 9,
+      "bpb_saved": 0.028116999208399877,
+      "paired_95pct_book_bootstrap_savings": [
+        0.014648865683594204,
+        0.041780940358724435
+      ],
+      "per_book": [
+        {
+          "book": 1,
+          "bytes": 230,
+          "original_bits": 440.07876480009287,
+          "calibrated_bits": 428.8141563842785
+        },
+        {
+          "book": 2,
+          "bytes": 249,
+          "original_bits": 353.77848685018836,
+          "calibrated_bits": 354.7440221323045
+        },
+        {
+          "book": 3,
+          "bytes": 249,
+          "original_bits": 350.12372598489486,
+          "calibrated_bits": 341.22664737768133
+        },
+        {
+          "book": 4,
+          "bytes": 260,
+          "original_bits": 363.2372918429617,
+          "calibrated_bits": 355.0301520558707
+        },
+        {
+          "book": 5,
+          "bytes": 272,
+          "original_bits": 410.9853098793144,
+          "calibrated_bits": 403.942754632915
+        },
+        {
+          "book": 6,
+          "bytes": 253,
+          "original_bits": 353.4940753837082,
+          "calibrated_bits": 354.6940162109328
+        },
+        {
+          "book": 7,
+          "bytes": 240,
+          "original_bits": 381.83470807579175,
+          "calibrated_bits": 372.1755377518462
+        },
+        {
+          "book": 8,
+          "bytes": 246,
+          "original_bits": 551.7497213712879,
+          "calibrated_bits": 534.1237624783516
+        },
+        {
+          "book": 9,
+          "bytes": 217,
+          "original_bits": 275.5502225053199,
+          "calibrated_bits": 274.1000354925145
+        },
+        {
+          "book": 10,
+          "bytes": 250,
+          "original_bits": 431.4366712003397,
+          "calibrated_bits": 416.7195202468192
+        },
+        {
+          "book": 11,
+          "bytes": 235,
+          "original_bits": 374.1082819537787,
+          "calibrated_bits": 366.91800602509073
+        },
+        {
+          "book": 12,
+          "bytes": 255,
+          "original_bits": 371.06483465322196,
+          "calibrated_bits": 371.83963405226524
+        }
+      ]
+    },
+    "fresh": {
+      "books": 24,
+      "target_bytes": 5806,
+      "target_tokens": 1779,
+      "original_bpb": 1.5790901298320255,
+      "calibrated_bpb": 1.5461537486836743,
+      "frequency_control_bpb": 1.557769483029125,
+      "books_improved": 22,
+      "bpb_saved": 0.03293638114835103,
+      "paired_95pct_book_bootstrap_savings": [
+        0.020284297447409737,
+        0.048559341563154855
+      ],
+      "per_book": [
+        {
+          "book": 1,
+          "bytes": 249,
+          "original_bits": 521.9999805743437,
+          "calibrated_bits": 511.34170425099194
+        },
+        {
+          "book": 2,
+          "bytes": 264,
+          "original_bits": 407.89729724312565,
+          "calibrated_bits": 391.427067921871
+        },
+        {
+          "book": 3,
+          "bytes": 269,
+          "original_bits": 420.93622503272405,
+          "calibrated_bits": 415.67423393811015
+        },
+        {
+          "book": 4,
+          "bytes": 254,
+          "original_bits": 328.0060459499951,
+          "calibrated_bits": 325.27542741514895
+        },
+        {
+          "book": 5,
+          "bytes": 206,
+          "original_bits": 290.5219591388104,
+          "calibrated_bits": 284.34147486314
+        },
+        {
+          "book": 6,
+          "bytes": 239,
+          "original_bits": 408.68295726927937,
+          "calibrated_bits": 402.9761943554808
+        },
+        {
+          "book": 7,
+          "bytes": 234,
+          "original_bits": 341.3387524990761,
+          "calibrated_bits": 341.52735763587214
+        },
+        {
+          "book": 8,
+          "bytes": 211,
+          "original_bits": 349.6263093802318,
+          "calibrated_bits": 335.0467330203599
+        },
+        {
+          "book": 9,
+          "bytes": 262,
+          "original_bits": 344.419212598625,
+          "calibrated_bits": 338.5342259416695
+        },
+        {
+          "book": 10,
+          "bytes": 234,
+          "original_bits": 356.0952664601501,
+          "calibrated_bits": 352.51160968270034
+        },
+        {
+          "book": 11,
+          "bytes": 245,
+          "original_bits": 457.67022477954083,
+          "calibrated_bits": 431.9720805381711
+        },
+        {
+          "book": 12,
+          "bytes": 239,
+          "original_bits": 504.27520899355403,
+          "calibrated_bits": 501.7378414826357
+        },
+        {
+          "book": 13,
+          "bytes": 235,
+          "original_bits": 418.62058082967604,
+          "calibrated_bits": 412.3983298137082
+        },
+        {
+          "book": 14,
+          "bytes": 229,
+          "original_bits": 424.25564160465314,
+          "calibrated_bits": 413.7854504197421
+        },
+        {
+          "book": 15,
+          "bytes": 213,
+          "original_bits": 336.94910847761196,
+          "calibrated_bits": 333.591861780552
+        },
+        {
+          "book": 16,
+          "bytes": 276,
+          "original_bits": 421.8481020915693,
+          "calibrated_bits": 414.9520646822839
+        },
+        {
+          "book": 17,
+          "bytes": 238,
+          "original_bits": 316.0118476024347,
+          "calibrated_bits": 310.93782115767095
+        },
+        {
+          "book": 18,
+          "bytes": 247,
+          "original_bits": 330.1819880769515,
+          "calibrated_bits": 328.33142394023207
+        },
+        {
+          "book": 19,
+          "bytes": 245,
+          "original_bits": 359.2348238353829,
+          "calibrated_bits": 353.43102719858985
+        },
+        {
+          "book": 20,
+          "bytes": 233,
+          "original_bits": 327.83851703120206,
+          "calibrated_bits": 321.5616326119932
+        },
+        {
+          "book": 21,
+          "bytes": 236,
+          "original_bits": 438.67076691404685,
+          "calibrated_bits": 400.30735806650915
+        },
+        {
+          "book": 22,
+          "bytes": 257,
+          "original_bits": 405.15839222696417,
+          "calibrated_bits": 404.5339101041642
+        },
+        {
+          "book": 23,
+          "bytes": 251,
+          "original_bits": 279.7550775210759,
+          "calibrated_bits": 281.97317367953343
+        },
+        {
+          "book": 24,
+          "bytes": 240,
+          "original_bits": 378.2030076737148,
+          "calibrated_bits": 368.7986603562829
+        }
+      ]
+    },
+    "long_confirmation": {
+      "books": 24,
+      "target_bytes": 25559,
+      "target_tokens": 7824,
+      "original_bpb": 1.6119975657124332,
+      "calibrated_bpb": 1.5852155607575218,
+      "frequency_control_bpb": 1.598515537689569,
+      "books_improved": 24,
+      "bpb_saved": 0.02678200495491133,
+      "paired_95pct_book_bootstrap_savings": [
+        0.019989914303869656,
+        0.034792675304819304
+      ],
+      "per_book": [
+        {
+          "book": 1,
+          "bytes": 1110,
+          "original_bits": 2346.5594903794326,
+          "calibrated_bits": 2261.294987557028
+        },
+        {
+          "book": 2,
+          "bytes": 1084,
+          "original_bits": 1611.9949218304914,
+          "calibrated_bits": 1607.6414769869837
+        },
+        {
+          "book": 3,
+          "bytes": 1045,
+          "original_bits": 1673.477222307742,
+          "calibrated_bits": 1671.9877634413406
+        },
+        {
+          "book": 4,
+          "bytes": 1154,
+          "original_bits": 1800.7451626689813,
+          "calibrated_bits": 1759.1258974096452
+        },
+        {
+          "book": 5,
+          "bytes": 1071,
+          "original_bits": 1650.0405810780644,
+          "calibrated_bits": 1642.044907004323
+        },
+        {
+          "book": 6,
+          "bytes": 955,
+          "original_bits": 1523.0425880860166,
+          "calibrated_bits": 1491.171603511958
+        },
+        {
+          "book": 7,
+          "bytes": 972,
+          "original_bits": 1819.6394694626574,
+          "calibrated_bits": 1739.1480612158837
+        },
+        {
+          "book": 8,
+          "bytes": 1232,
+          "original_bits": 1628.817511741277,
+          "calibrated_bits": 1604.6683738431898
+        },
+        {
+          "book": 9,
+          "bytes": 1115,
+          "original_bits": 1916.786265655374,
+          "calibrated_bits": 1881.2822889418305
+        },
+        {
+          "book": 10,
+          "bytes": 1044,
+          "original_bits": 1866.7870544804127,
+          "calibrated_bits": 1828.9973889583518
+        },
+        {
+          "book": 11,
+          "bytes": 1039,
+          "original_bits": 1552.473024671967,
+          "calibrated_bits": 1528.2960494283957
+        },
+        {
+          "book": 12,
+          "bytes": 1116,
+          "original_bits": 1794.4631947608214,
+          "calibrated_bits": 1757.5053735664785
+        },
+        {
+          "book": 13,
+          "bytes": 1043,
+          "original_bits": 1519.3922835268932,
+          "calibrated_bits": 1509.6750995588473
+        },
+        {
+          "book": 14,
+          "bytes": 1067,
+          "original_bits": 1656.5104150058341,
+          "calibrated_bits": 1629.1189339999405
+        },
+        {
+          "book": 15,
+          "bytes": 1061,
+          "original_bits": 1778.1309334404211,
+          "calibrated_bits": 1746.0718897247707
+        },
+        {
+          "book": 16,
+          "bytes": 1039,
+          "original_bits": 2234.492461326397,
+          "calibrated_bits": 2194.812535076581
+        },
+        {
+          "book": 17,
+          "bytes": 1052,
+          "original_bits": 1729.1334422675186,
+          "calibrated_bits": 1707.687746789629
+        },
+        {
+          "book": 18,
+          "bytes": 1082,
+          "original_bits": 1797.0805670433037,
+          "calibrated_bits": 1772.5671775082733
+        },
+        {
+          "book": 19,
+          "bytes": 921,
+          "original_bits": 1423.441030710743,
+          "calibrated_bits": 1405.3332433895698
+        },
+        {
+          "book": 20,
+          "bytes": 1083,
+          "original_bits": 1721.8708914999295,
+          "calibrated_bits": 1691.8899860409365
+        },
+        {
+          "book": 21,
+          "bytes": 1035,
+          "original_bits": 1455.5797628872447,
+          "calibrated_bits": 1441.2505812727106
+        },
+        {
+          "book": 22,
+          "bytes": 1049,
+          "original_bits": 1631.412628970993,
+          "calibrated_bits": 1614.3543555304022
+        },
+        {
+          "book": 23,
+          "bytes": 1062,
+          "original_bits": 1651.833074267888,
+          "calibrated_bits": 1636.1593609665547
+        },
+        {
+          "book": 24,
+          "bytes": 1128,
+          "original_bits": 1417.3418039736737,
+          "calibrated_bits": 1394.439435677875
+        }
+      ]
+    }
+  },
+  "compiled_calibrated_bpb": {
+    "historic": 1.5474723422535297,
+    "fresh": 1.5461537482693906
+  }
+}

@@ -1,5 +1,9 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+## ONNX update: CPU latency and passage BPB
+
+On a two-thread CPU, median single-stream time fell from 143.85 to 61.57 ms (2.34×). At 947 historical target positions the optimized export preserved all scores and BF16 state elements. A separate calibrated readout reduced BPB from 1.61200 to 1.58522 across 24 further PG-19 book passages (24/24 improved). It adds a 64 MiB shared table; each stream carries 2,048 bytes of history. [Benchmark report](onnx-runtime-update.md) · [Per-book measurements](onnx-runtime-update.json)
+
 ## Omega-1B runs on ONNX Runtime
 
 The frozen 5-billion-token checkpoint ran on a two-thread CPU. In the FP32 compatibility test, ONNX Runtime and PyTorch agreed on the top token at 32/32 single-stream and 128/128 four-stream positions. A separate ONNX run carried 2,048 bytes of BF16 history per stream. [CPU benchmark and test conditions](onnx-runtime-report.md) · [Measured values](onnx-runtime-results.json)
