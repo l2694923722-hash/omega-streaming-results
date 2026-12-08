@@ -1,43 +1,48 @@
-# Whole-book streaming with 2 KiB of recurrent history
+# Whole-book streaming with 2 KiB of recurrent history
 
-Jilin WhiteMoonsoil Technology Co., Ltd. · WhiteMoonsoil Ω Lab Research Team · Yide Lin
+## Omega-1B runs on ONNX Runtime
 
-Ω-1B was pretrained on a total of 2 billion tokens. This is a severely limited pretraining budget for a 1-billion-parameter language model. The streaming results reported here are from that checkpoint. Omega-1B scored 14,772,536 native tokens across all 100 PG-19 test books. The longest contained 1,667,685 tokens without an internal reset. Each stream retained 2,048 bytes of history. On 381,845 WikiText-103 targets, corpus perplexity was 104.92 with resets every 256 inputs and 102.53 with continuous state. All 61 articles reaching a reset improved; the 43-token article tied.
+The frozen 5-billion-token checkpoint ran on a two-thread CPU. In the FP32 compatibility test, ONNX Runtime and PyTorch agreed on the top token at 32/32 single-stream and 128/128 four-stream positions. A separate ONNX run carried 2,048 bytes of BF16 history per stream. [CPU benchmark and test conditions](onnx-runtime-report.md) · [Measured values](onnx-runtime-results.json)
 
-At a 1,536-native-token prompt on a laptop RTX 5070 Ti, peak PyTorch allocation was 1.915 GiB for Omega and 2.117 GiB for Pythia-1B step1000. History alone was 2 KiB and 192 MiB respectively. Each tokenizer covered a different byte count.
-
-The matched-suffix control held 256 recent tokens fixed across 58 articles. Original minus swapped-prefix loss was +0.00023 nats per target (article-paired 95% interval −0.00044 to +0.00088).
-
-## Controlled name–number binding
-
-In a separate experiment, a task-trained Omega variant read two name–number records. We kept the question fixed and exchanged the memory matrix between paired contexts. Of 1,024 prompts, 586 originally produced the correct seven-digit first line. In 380 of those 586, the answer changed to the donor’s number (64.8%, group-bootstrap 95% interval 59.1–70.3%). Zeroing the matrix yielded 0 correct original numbers.
-
-In the archived row with root=1 and variant=4, the model originally answered 9729034. After the swap it answered 1597406, the number assigned to the same person in the donor context.
-
-![Seven-digit retrieval after swapping or zeroing the matrix](matrix-intervention.png)
-
-[Download the archived outputs and scoring scripts](omega-streaming-results.zip). Extract the archive before running the commands below.
-
-## Numeric retrieval at two history budgets
-
-On 96 paired prompts, the system retrieved the requested number 7 times at 4 KiB and 93 times at 16 KiB. [Read the report and inspect the per-prompt results](capacity-96.md).
-
-## Recompute
-
-Run `python check_stream.py` from this directory. For intervention counts and intervals install `binding/requirements.txt` and run `python binding/reproduce.py`. Data are evaluation records. These commands recompute statistics from archived outputs.
-
-## Links
-
-[Research note (Chinese)](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html) | [Archived data and citation (Zenodo)](https://doi.org/10.5281/zenodo.24652727)
-
-
-## A billion-parameter language model with 8 bytes of dynamic state per stream
-
-Omega-1B retained 8 bytes of dynamic state per stream and continued next-token scoring after reading 4,096 tokens of book text. Target BPB was 3.4501 at 8 bytes, 1.7702 at the original 2,048 bytes, and 4.0584 with state reset to zero at every step. At 384 bytes, BPB increased by 2.1–2.6% across the two panels.
-
-[Technical note](https://doi.org/10.5281/zenodo.24754694) · [2 KiB streaming report](https://doi.org/10.5281/zenodo.24692022) · [GDHT Formal Studies](https://doi.org/10.5281/zenodo.24737129) · [Company report](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html)
-
-[Results table](state-compression/README.md)
+
+Jilin WhiteMoonsoil Technology Co., Ltd. · WhiteMoonsoil Ω Lab Research Team · Yide Lin
+
+Ω-1B was pretrained on a total of 2 billion tokens. This is a severely limited pretraining budget for a 1-billion-parameter language model. The streaming results reported here are from that checkpoint. Omega-1B scored 14,772,536 native tokens across all 100 PG-19 test books. The longest contained 1,667,685 tokens without an internal reset. Each stream retained 2,048 bytes of history. On 381,845 WikiText-103 targets, corpus perplexity was 104.92 with resets every 256 inputs and 102.53 with continuous state. All 61 articles reaching a reset improved; the 43-token article tied.
+
+At a 1,536-native-token prompt on a laptop RTX 5070 Ti, peak PyTorch allocation was 1.915 GiB for Omega and 2.117 GiB for Pythia-1B step1000. History alone was 2 KiB and 192 MiB respectively. Each tokenizer covered a different byte count.
+
+The matched-suffix control held 256 recent tokens fixed across 58 articles. Original minus swapped-prefix loss was +0.00023 nats per target (article-paired 95% interval −0.00044 to +0.00088).
+
+## Controlled name–number binding
+
+In a separate experiment, a task-trained Omega variant read two name–number records. We kept the question fixed and exchanged the memory matrix between paired contexts. Of 1,024 prompts, 586 originally produced the correct seven-digit first line. In 380 of those 586, the answer changed to the donor’s number (64.8%, group-bootstrap 95% interval 59.1–70.3%). Zeroing the matrix yielded 0 correct original numbers.
+
+In the archived row with root=1 and variant=4, the model originally answered 9729034. After the swap it answered 1597406, the number assigned to the same person in the donor context.
+
+![Seven-digit retrieval after swapping or zeroing the matrix](matrix-intervention.png)
+
+[Download the archived outputs and scoring scripts](omega-streaming-results.zip). Extract the archive before running the commands below.
+
+## Numeric retrieval at two history budgets
+
+On 96 paired prompts, the system retrieved the requested number 7 times at 4 KiB and 93 times at 16 KiB. [Read the report and inspect the per-prompt results](capacity-96.md).
+
+## Recompute
+
+Run `python check_stream.py` from this directory. For intervention counts and intervals install `binding/requirements.txt` and run `python binding/reproduce.py`. Data are evaluation records. These commands recompute statistics from archived outputs.
+
+## Links
+
+[Research note (Chinese)](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html) | [Archived data and citation (Zenodo)](https://doi.org/10.5281/zenodo.24652727)
+
+
+## A billion-parameter language model with 8 bytes of dynamic state per stream
+
+Omega-1B retained 8 bytes of dynamic state per stream and continued next-token scoring after reading 4,096 tokens of book text. Target BPB was 3.4501 at 8 bytes, 1.7702 at the original 2,048 bytes, and 4.0584 with state reset to zero at every step. At 384 bytes, BPB increased by 2.1–2.6% across the two panels.
+
+[Technical note](https://doi.org/10.5281/zenodo.24754694) · [2 KiB streaming report](https://doi.org/10.5281/zenodo.24692022) · [GDHT Formal Studies](https://doi.org/10.5281/zenodo.24737129) · [Company report](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html)
+
+[Results table](state-compression/README.md)
 
 
 [Context and next-token prediction at the 5-billion-token milestone](omega-context-readout.md) · [Per-book measurements](omega-context-readout.jsonl)

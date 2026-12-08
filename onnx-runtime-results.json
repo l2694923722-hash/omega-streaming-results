@@ -1,0 +1,51 @@
+{
+  "checkpoint_continuation_tokens": 5000000000,
+  "cpu": "AMD Ryzen 9 8945HX",
+  "runtime": "1.32.0",
+  "provider": "CPUExecutionProvider",
+  "cpu_threads": 2,
+  "onnx": "1.23.2",
+  "pytorch": "2.13.0+cu130",
+  "fp32_reference_check": {
+    "1": {
+      "max_logit_abs": 9.441375732421875e-05,
+      "max_state_abs": 7.152557373046875e-06,
+      "top1_matches": 32,
+      "top1_total": 32,
+      "torch_p50_ms": 288.1474000168964,
+      "onnx_p50_ms": 167.60400001658127
+    },
+    "4": {
+      "max_logit_abs": 8.0108642578125e-05,
+      "max_state_abs": 2.4139881134033203e-06,
+      "top1_matches": 128,
+      "top1_total": 128,
+      "torch_p50_ms": 623.7087999470532,
+      "onnx_p50_ms": 260.87680005002767
+    }
+  },
+  "quality_panel": {
+    "books": 12,
+    "target_tokens": 947,
+    "target_bytes": 2956,
+    "top1_agreement": 946
+  },
+  "state_comparison": {
+    "fp32": {
+      "bpb": 1.5756208613750562,
+      "persistent_state_bytes_per_stream": 4096,
+      "p50_ms": {
+        "1": 138.7906500021927,
+        "4": 173.8356499990914
+      }
+    },
+    "bf16_state": {
+      "bpb": 1.575589341847395,
+      "persistent_state_bytes_per_stream": 2048,
+      "p50_ms": {
+        "1": 129.06250000014552,
+        "4": 176.84160000135307
+      }
+    }
+  }
+}
