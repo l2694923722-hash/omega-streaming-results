@@ -38,3 +38,6 @@ Omega-1B retained 8 bytes of dynamic state per stream and continued next-token s
 [Technical note](https://doi.org/10.5281/zenodo.24754694) · [2 KiB streaming report](https://doi.org/10.5281/zenodo.24692022) · [GDHT Formal Studies](https://doi.org/10.5281/zenodo.24737129) · [Company report](https://whitemoonsoil.com/news/2026-11-29-omega-streaming.html)
 
 [Results table](state-compression/README.md)
+
+
+[Context and next-token prediction at the 5-billion-token milestone](omega-context-readout.md) · [Per-book measurements](omega-context-readout.jsonl)
