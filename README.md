@@ -1,4 +1,8 @@
-# Whole-book streaming with 2 KiB of recurrent history
+# Whole-book streaming with 2 KiB of recurrent history
+## December 2026 benchmark update
+
+Mixed INT8 reached **1,994.6 output tok/s** on one RTX PRO 6000 Blackwell Server Edition. On 9 December this run ranked **1/11 in a filtered LocalMaxxing snapshot** (parameter-size-1 filter, batch 1, discrete GPU, 96 GB). The report lists all 11 runs, BF16 local measurements, retrieval controls and the subject-number challenge. [Report and ranking table](https://github.com/l2694923722-hash/omega-streaming-results/blob/main/omega-benchmarks-2026-12-09.md) · [Official run](https://www.localmaxxing.com/en/runs/cmxefq0d00031px01ofachbsa) · [Data](https://huggingface.co/datasets/WhiteMoonsoil-OmegaLab/omega-1b-streaming-results/blob/main/omega-benchmarks-2026-12-09.json)
+
 
 ## ONNX update: CPU latency and passage BPB
 
