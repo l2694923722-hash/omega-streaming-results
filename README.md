@@ -1,5 +1,17 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+## Recompute the published results
+
+Download and extract the [v1.0.0 reproduction toolkit](https://zenodo.org/records/25051746). In the folder containing `run.py`, use any desktop CPU with Python and run:
+
+```sh
+python run.py omega
+```
+
+The command checks the packaged files and recomputes **2.710525 bits per byte (BPB)** from 100 PG-19 book records and **1,994.6 output tokens/s** from 15 archived GPU timing measurements. It runs offline using the Python standard library. A fresh hardware benchmark requires a separate inference run. If you try the command, [share your result or the first error](https://github.com/l2694923722-hash/omega-streaming-results/issues) with your OS, Python version and toolkit version.
+
+For the separate state-budget experiment, see [prediction quality from 2,048 bytes down to 8 bytes per stream](state-compression/README.md).
+
 ## Project terminology
 
 Omega (Ω) is the model family built on the Tranquillitatis (静海) recurrent architecture. Tide (潮汐) names the G*DHT mathematical framework. DeltaRegister (△) is the optional register used in designated retrieval experiments. Breccia (角砾) names the state-compression techniques, and Flumen (河流) the shared-table mechanism. Each result below identifies the checkpoint and configuration measured.
