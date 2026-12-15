@@ -1,0 +1,132 @@
+{
+  "title": "Omega-1B language prediction and factual recall",
+  "date": "2026-12-15",
+  "public_edition": "1.1",
+  "paper": "https://doi.org/10.5281/zenodo.25222934",
+  "scope": "Aggregate results only. The earlier reproduction toolkit covers earlier measurements.",
+  "history": {
+    "kib_per_stream": 2,
+    "excluded": [
+      "model weights",
+      "runtime workspace",
+      "additional storage"
+    ]
+  },
+  "prediction": {
+    "unit": "bits per byte",
+    "checkpoint_labels": "6B and 10B count valid prediction targets from a common continuation point.",
+    "comparison": "Compare within rows. The two 10B systems share the same checkpoint. Lower loss is better.",
+    "passage_results": [
+      {
+        "collection": "Fixed three-domain set",
+        "native_6b": 1.35285,
+        "native_10b": 1.33868,
+        "enhanced_10b": 1.26700
+      },
+      {
+        "collection": "New bilingual passages",
+        "native_6b": 1.53152,
+        "native_10b": 1.48355,
+        "enhanced_10b": 1.43149
+      },
+      {
+        "collection": "Screened subset",
+        "native_6b": 1.50292,
+        "native_10b": 1.46587,
+        "enhanced_10b": 1.40690
+      },
+      {
+        "collection": "English book excerpts",
+        "native_6b": 1.57938,
+        "native_10b": 1.51254,
+        "enhanced_10b": 1.48549
+      }
+    ],
+    "screened_subset": {
+      "source": "New bilingual passages",
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "passages": 177,
+      "screening_scope": "Overlap screening covered only the available training material.",
+      "comparison": "Enhanced 10B versus native 10B",
+      "passages_with_lower_loss": 139,
+      "relative_bpb_reduction_percent": 4.02,
+      "bpb_change_95_percent_interval": [
+        -0.0732,
+        -0.0463
+      ]
+    },
+    "historical_whole_book_result": {
+      "collection": "PG-19 test set",
+      "books": 100,
+      "continuation_targets_billions": 2,
+      "pooled_bpb": 2.710525,
+      "corresponding_10b_whole_book_result": "unreported"
+    }
+  },
+  "supplementary_assisted_recall": {
+    "groups": 96,
+    "joint_groups_passed": {
+      "Reference": 52,
+      "V8": 52,
+      "V8.1": 60
+    },
+    "v8_1_minus_reference_paired_95_percent_interval_percentage_points": [
+      -2.08,
+      18.75
+    ]
+  },
+  "two_entity_long_document_recall": {
+    "fixed_checkpoint": "10B",
+    "all_systems_assisted": true,
+    "group_count": 64,
+    "group_success_criterion": "Correct answers for both entities across all instances and all three question forms.",
+    "scope": "This recall test was independent of the enhanced prediction comparison. Its results do not measure the BPB improvement.",
+    "error_count_scope": "Incorrect final answers under one fixed question form",
+    "update_trials_per_system": 256,
+    "retention_trials_per_system": 256,
+    "results": [
+      {
+        "assisted_system": "Reference",
+        "update_answer_errors": 140,
+        "retention_answer_errors": 24,
+        "groups_passed": 29
+      },
+      {
+        "assisted_system": "V8.1",
+        "update_answer_errors": 124,
+        "retention_answer_errors": 10,
+        "groups_passed": 29
+      },
+      {
+        "assisted_system": "V8.2",
+        "update_answer_errors": 124,
+        "retention_answer_errors": 10,
+        "groups_passed": 29
+      }
+    ],
+    "v8_2_vs_reference": {
+      "groups_passed_only_by_v8_2": 13,
+      "groups_passed_only_by_reference": 13,
+      "difference_percentage_points": 0,
+      "paired_95_percent_interval_percentage_points": [
+        -15.63,
+        15.63
+      ]
+    }
+  },
+  "formal_scope": {
+    "checked_in": "Lean 4",
+    "object": "Mathematical specification of a single stream",
+    "necessary_condition": "Exact deterministic reproduction requires distinguishing histories that yield different specified outputs after a common continuation.",
+    "limits": "Architecture uniqueness and the minimum required history budget remain unestablished. Hardware behavior requires separate tests."
+  },
+  "controlled_observation": {
+    "equal_length_synthetic_prefixes": 8,
+    "common_suffix_tokens": 256,
+    "distinct_score_vectors": 8,
+    "distinct_top_choices": 1
+  }
+}

@@ -1,5 +1,11 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+## Language prediction and factual recall · 15 December 2026
+
+On 177 screened bilingual passages, native loss fell from 1.50292 BPB at 6B to 1.46587 at 10B. The enhanced system reached 1.40690 BPB at the same 10B checkpoint. A separate long-document recall test measured final answers independently of the prediction improvement. Three assisted systems each passed 29/64 groups. This update reports aggregates only. The earlier reproduction toolkit does not recompute these results.
+
+[Bilingual paper 1.1](https://doi.org/10.5281/zenodo.25222934) · [Report](https://github.com/l2694923722-hash/omega-streaming-results/blob/main/omega-benchmarks-2026-12-15.md) · [Aggregate JSON](https://github.com/l2694923722-hash/omega-streaming-results/blob/main/omega-benchmarks-2026-12-15.json)
+
 ## Recompute the published results
 
 Download and extract the [v1.0.0 reproduction toolkit](https://zenodo.org/records/25051746). In the folder containing `run.py`, use any desktop CPU with Python and run:
