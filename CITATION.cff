@@ -7,3 +7,16 @@ authors:
   - name: "白月壤Ωlab研究团队"
   - family-names: "林"
     given-names: "义德"
+url: "https://github.com/l2694923722-hash/omega-streaming-results"
+doi: "10.5281/zenodo.24652726"
+references:
+  - type: report
+    title: "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream"
+    authors:
+      - family-names: "Lin"
+        given-names: "Yide"
+      - name: "WhiteMoonsoil Ω-Lab Research Team"
+    version: "1.3 RC9"
+    date-released: "2026-12-17"
+    doi: "10.5281/zenodo.25317404"
+    url: "https://doi.org/10.5281/zenodo.25079513"
