@@ -1,0 +1,2125 @@
+{
+  "publication": {
+    "title": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
+    "subtitle": "A Recurrent Architecture for Bounded-State Long-Context Modeling",
+    "authors": [
+      "Yide Lin",
+      "WhiteMoonsoil Ω-Lab Research Team"
+    ],
+    "version": "1.3 RC9",
+    "date": "2026-12-17",
+    "pdf_sha256": "fea40ffedc37a4afb923badbd317ab7063af2cb4ae20a0f70f07ae2e7767d7d0"
+  },
+  "scope": [
+    "Tables 2 and 7 compare four small implementations on the same 524,288 training targets per run. Table B2 compares two Omega variants at each scale. The 80M comparison is within Omega.",
+    "BPB is total negative log likelihood in nats divided by UTF-8 bytes and ln(2). The small models read one book. The 1B checkpoint comparison uses separate 100-book and 24-book panels.",
+    "The 100-book comparison uses an archived early run and a later run on different setups. The screened 24-book comparison uses identical hardware and precision. Exact-match screening covers the available training inventory.",
+    "State per stream excludes weights, shared tables and workspace. Throughput measures aggregate input tokens per second across streams on one implementation and hardware setup.",
+    "R18 uses explicit records. The 72 synthetic groups each require all 36 answers for a pass. The 144 pairs require both versions correct. The 1,283 reserved natural-text examples use a separate greedy whole-word test.",
+    "Tables 12 and 13 concern 341 development items. Table 14 concerns reserved items. Candidate-assisted measures supply choices. Section 6 uses AI-generated questions.",
+    "Trial numbers 1 to 3 preserve the paired order in Table B1. Blank timing fields indicate unmeasured trials. Prefix measurements in B3 use nested subsets of the same book."
+  ],
+  "tables": [
+    {
+      "table": "1",
+      "caption": "Omega-1B training history. Both counts refer to targets predicted during training.",
+      "columns": [
+        "Checkpoint",
+        "Continuation",
+        "Full-width subtotal",
+        "Evaluation in this report"
+      ],
+      "rows": [
+        [
+          "Starting checkpoint",
+          "0",
+          "83,912,896",
+          "End of preceding full-width segment"
+        ],
+        [
+          "2B milestone",
+          "2,000,000,000",
+          "2,083,912,896",
+          "Whole books, compression and completion"
+        ],
+        [
+          "5B milestone",
+          "5,000,000,000",
+          "5,083,912,896",
+          "Passages, readouts and inference"
+        ],
+        [
+          "6B milestone",
+          "6,000,000,000",
+          "6,083,912,896",
+          "Passages and agreement tests"
+        ],
+        [
+          "10B milestone",
+          "10,000,000,000",
+          "10,083,912,896",
+          "Whole books, passages and recall"
+        ]
+      ]
+    },
+    {
+      "table": "2",
+      "caption": "Four models trained from scratch on the same 524,288 targets. Bold marks the lowest (↓) or highest (↑) measured value when unique. Throughput is measured in tokens per second across all active streams.",
+      "columns": [
+        "Measure",
+        "Omega",
+        "Transformer",
+        "Mamba-2",
+        "RWKV-7"
+      ],
+      "rows": [
+        [
+          "Parameters",
+          "2,556,160",
+          "2,560,640",
+          "2,552,416",
+          "2,552,960"
+        ],
+        [
+          "Window loss, nats/token ↓",
+          "6.2326",
+          "6.2409",
+          "6.3358",
+          "6.2035"
+        ],
+        [
+          "Window BPB, pooled ↓",
+          "2.8453",
+          "2.8491",
+          "2.8924",
+          "2.8320"
+        ],
+        [
+          "Story BPB ↓",
+          "2.1105",
+          "2.1514",
+          "2.1768",
+          "2.0722"
+        ],
+        [
+          "Chinese BPB ↓",
+          "3.5428",
+          "3.5582",
+          "3.6080",
+          "3.5749"
+        ],
+        [
+          "English BPB ↓",
+          "2.9131",
+          "2.8717",
+          "2.9261",
+          "2.8827"
+        ],
+        [
+          "Whole book, continuous BPB ↓",
+          "3.4152",
+          "3.4282",
+          "3.4194",
+          "3.3827"
+        ],
+        [
+          "Book, reset every 128 tokens, BPB ↓",
+          "3.4160",
+          "3.4064",
+          "3.4239",
+          "3.3905"
+        ],
+        [
+          "History at book end per stream ↓",
+          "512 B",
+          "100.9 MiB",
+          "214 KiB",
+          "34 KiB"
+        ],
+        [
+          "Book peak GPU allocation, MiB ↓",
+          "55.08",
+          "184.01",
+          "50.95",
+          "50.17"
+        ],
+        [
+          "One token at a time, 1 stream ↑",
+          "848",
+          "322",
+          "197",
+          "215"
+        ],
+        [
+          "One token at a time, 32 streams ↑",
+          "25,981",
+          "9,790",
+          "6,146",
+          "6,238"
+        ],
+        [
+          "128-token blocks, 32 streams ↑",
+          "70,665",
+          "969,422",
+          "197,984",
+          "54,734"
+        ],
+        [
+          "32-stream peak allocation, MiB ↓",
+          "450.09",
+          "187.90",
+          "326.38",
+          "172.93"
+        ],
+        [
+          "Full-vocabulary hits / 1,283 ↑",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Candidate-assisted accuracy, % ↑",
+          "27.07",
+          "24.50",
+          "26.66",
+          "27.80"
+        ]
+      ]
+    },
+    {
+      "table": "3",
+      "caption": "Matched CPU BF16 evaluation. Δ subtracts the preceding milestone.",
+      "columns": [
+        "Stage",
+        "BPB ↓",
+        "Δ BPB",
+        "Improved"
+      ],
+      "rows": [
+        [
+          "2B",
+          "1.66868",
+          "—",
+          "—"
+        ],
+        [
+          "5B",
+          "1.57545",
+          "−0.09323",
+          "11/12"
+        ],
+        [
+          "6B",
+          "1.58249",
+          "+0.00704",
+          "5/12"
+        ]
+      ]
+    },
+    {
+      "table": "4",
+      "caption": "Carry bytes, shared calibration bytes and matched loss. Both loss columns are BPB.",
+      "columns": [
+        "Carry B",
+        "Shared B",
+        "Short",
+        "4,096 prefix"
+      ],
+      "rows": [
+        [
+          "2,048",
+          "0",
+          "1.7180",
+          "1.7702"
+        ],
+        [
+          "1,026",
+          "0",
+          "1.7182",
+          "1.7708"
+        ],
+        [
+          "544",
+          "0",
+          "1.7322",
+          "1.7856"
+        ],
+        [
+          "384",
+          "16,384",
+          "1.7622",
+          "1.8071"
+        ],
+        [
+          "256",
+          "8,192",
+          "1.8545",
+          "1.8849"
+        ],
+        [
+          "128",
+          "4,096",
+          "2.1847",
+          "2.2149"
+        ],
+        [
+          "8",
+          "2,816",
+          "3.4045",
+          "3.4501"
+        ],
+        [
+          "0",
+          "0",
+          "3.9868",
+          "4.0584"
+        ]
+      ]
+    },
+    {
+      "table": "5",
+      "caption": "BPB on matched targets within each row.",
+      "columns": [
+        "Collection",
+        "6B native",
+        "10B native",
+        "10B enhanced"
+      ],
+      "rows": [
+        [
+          "Three domains",
+          "1.35285",
+          "1.33868",
+          "1.26700"
+        ],
+        [
+          "New bilingual set",
+          "1.53152",
+          "1.48355",
+          "1.43149"
+        ],
+        [
+          "Screened subset",
+          "1.50292",
+          "1.46587",
+          "1.40690"
+        ],
+        [
+          "Book excerpts",
+          "1.57938",
+          "1.51254",
+          "1.48549"
+        ]
+      ]
+    },
+    {
+      "table": "6",
+      "caption": "Locked calibration within and across domains.",
+      "columns": [
+        "Target panel",
+        "Original BPB",
+        "Frequency-only BPB",
+        "Flumen BPB"
+      ],
+      "rows": [
+        [
+          "PG-19 · 24 books",
+          "1.61200",
+          "1.59852",
+          "1.58522"
+        ],
+        [
+          "RFC · 24 documents",
+          "1.66901",
+          "1.68032",
+          "1.72825"
+        ]
+      ]
+    },
+    {
+      "table": "7",
+      "caption": "Digit recovery by the small models in Table 2. Each triple follows the seed order in Table B1. Free and Digits count hits. Pair counts were identical for both scoring rules.",
+      "columns": [
+        "Model",
+        "Free / 40",
+        "Digits / 40",
+        "Pairs / 20"
+      ],
+      "rows": [
+        [
+          "Omega",
+          "0, 0, 0",
+          "4, 6, 4",
+          "0, 0, 0"
+        ],
+        [
+          "Transformer",
+          "0, 0, 0",
+          "4, 4, 4",
+          "0, 0, 0"
+        ],
+        [
+          "Mamba-2",
+          "0, 0, 0",
+          "4, 4, 4",
+          "0, 0, 0"
+        ],
+        [
+          "RWKV-7",
+          "0, 0, 0",
+          "4, 4, 4",
+          "0, 0, 0"
+        ]
+      ]
+    },
+    {
+      "table": "8",
+      "caption": "Two-entity update and retention errors and group passes.",
+      "columns": [
+        "System",
+        "Update",
+        "Retention",
+        "Passes"
+      ],
+      "rows": [
+        [
+          "Reference",
+          "140/256",
+          "24/256",
+          "29/64"
+        ],
+        [
+          "V8.1",
+          "124/256",
+          "10/256",
+          "29/64"
+        ],
+        [
+          "V8.2",
+          "124/256",
+          "10/256",
+          "29/64"
+        ]
+      ]
+    },
+    {
+      "table": "9",
+      "caption": "Exact answers on matched inputs. The first two scores concern two entities per case. The last two concern six people in a continuous stream. All entries are counts. Groups and streams pass only when every answer is correct.",
+      "columns": [
+        "History available at prediction",
+        "Questions / 2,592",
+        "Groups / 72",
+        "People / 432",
+        "Streams / 72"
+      ],
+      "rows": [
+        [
+          "Assisted (R18)",
+          "2,400",
+          "56",
+          "336",
+          "13"
+        ],
+        [
+          "Records disabled",
+          "6",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Budget reassigned",
+          "6",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Native",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "table": "10",
+      "caption": "Paired substitutions (144 pairs). State and Scores count changes in the final state and output distribution. TV is total variation distance between distributions. Both counts pairs with two correct answers.",
+      "columns": [
+        "Condition",
+        "State",
+        "Scores",
+        "Mean TV",
+        "Both"
+      ],
+      "rows": [
+        [
+          "Assisted",
+          "144",
+          "144",
+          "0.75501",
+          "112"
+        ],
+        [
+          "Disabled",
+          "144",
+          "144",
+          "0.01877",
+          "0"
+        ],
+        [
+          "Reassigned",
+          "144",
+          "144",
+          "0.01845",
+          "0"
+        ],
+        [
+          "Native",
+          "144",
+          "144",
+          "0.01839",
+          "0"
+        ]
+      ]
+    },
+    {
+      "table": "11",
+      "caption": "PG-19 by target count. We sorted books by length after scoring and pooled losses within each quartile. Both checkpoints used 2 KiB of history. The change is 10B minus 2B, in bits per byte.",
+      "columns": [
+        "Tokens per book",
+        "Source bytes",
+        "2B BPB",
+        "10B BPB",
+        "Change",
+        "Improved"
+      ],
+      "rows": [
+        [
+          "5,060–53,806",
+          "2,125,883",
+          "3.04060",
+          "2.49293",
+          "−0.54767",
+          "25 / 25"
+        ],
+        [
+          "54,438–104,855",
+          "5,116,095",
+          "2.86407",
+          "2.41165",
+          "−0.45242",
+          "25 / 25"
+        ],
+        [
+          "107,262–171,159",
+          "8,987,579",
+          "2.74006",
+          "2.35974",
+          "−0.38032",
+          "25 / 25"
+        ],
+        [
+          "175,108–1,667,685",
+          "25,059,544",
+          "2.64058",
+          "2.29341",
+          "−0.34718",
+          "25 / 25"
+        ],
+        [
+          "All books",
+          "41,289,101",
+          "2.71052",
+          "2.33277",
+          "−0.37775",
+          "100 / 100"
+        ]
+      ]
+    },
+    {
+      "table": "12",
+      "caption": "Development examples at 10B. The last column counts changes in the first prediction relative to full context.",
+      "columns": [
+        "Context",
+        "Exact word",
+        "Changed first"
+      ],
+      "rows": [
+        [
+          "Full",
+          "0 / 341",
+          "—"
+        ],
+        [
+          "Last 32 tokens",
+          "0 / 341",
+          "90 / 341"
+        ],
+        [
+          "Replaced prefix",
+          "0 / 340",
+          "93 / 340"
+        ]
+      ]
+    },
+    {
+      "table": "13",
+      "caption": "Choice among supplied words. The prefix score excludes word termination. The last two rows use five folds grouped by 297 target forms.",
+      "columns": [
+        "Selection method",
+        "Correct"
+      ],
+      "rows": [
+        [
+          "Candidate prefix score",
+          "74 / 341"
+        ],
+        [
+          "Position rule with fallback",
+          "155 / 341"
+        ],
+        [
+          "Context features alone",
+          "181 / 341"
+        ],
+        [
+          "Context and model scores",
+          "183 / 341"
+        ]
+      ]
+    },
+    {
+      "table": "14",
+      "caption": "Greedy completion on reserved LAMBADA examples. Counts show exact whole words and correct first target tokens at each checkpoint. The final columns count changes in the first prediction relative to full context at the same checkpoint.",
+      "columns": [
+        "Context",
+        "Items",
+        "2B word",
+        "10B word",
+        "2B first",
+        "10B first",
+        "2B changed",
+        "10B changed"
+      ],
+      "rows": [
+        [
+          "Full",
+          "1,283",
+          "0",
+          "1",
+          "5",
+          "4",
+          "—",
+          "—"
+        ],
+        [
+          "Last 32 tokens",
+          "1,283",
+          "0",
+          "1",
+          "4",
+          "2",
+          "246",
+          "295"
+        ],
+        [
+          "Replaced prefix",
+          "1,281",
+          "0",
+          "1",
+          "4",
+          "2",
+          "225",
+          "385"
+        ]
+      ]
+    },
+    {
+      "table": "15",
+      "caption": "Negative log likelihood in nats. Token pooling divides total loss by 3,268 tokens. Item weighting averages the 1,283 within-item token means. The last row gives mean total loss per word.",
+      "columns": [
+        "Unit",
+        "2B",
+        "10B",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Per token",
+          "5.15590",
+          "5.09378",
+          "−0.06212"
+        ],
+        [
+          "Equal items",
+          "5.54297",
+          "5.48757",
+          "−0.05540"
+        ],
+        [
+          "Per word",
+          "13.13288",
+          "12.97465",
+          "−0.15823"
+        ]
+      ]
+    },
+    {
+      "table": "16",
+      "caption": "Synchronous decode latency under distinct workloads.",
+      "columns": [
+        "Workload",
+        "Measurement",
+        "Scope"
+      ],
+      "rows": [
+        [
+          "1,024 streams, register on",
+          "p50 18.4–18.5 ms",
+          "whole batch step, 12 GB laptop GPU"
+        ],
+        [
+          "8,192 streams, native",
+          "median 135.3 ms",
+          "copied prefill, 16 synchronous steps"
+        ],
+        [
+          "8,192 streams, register on",
+          "median 150.2 ms",
+          "2 KiB model + 2 KiB register/stream"
+        ]
+      ]
+    },
+    {
+      "table": "A1",
+      "caption": "Per-book summed negative log likelihood in nats. Row numbers follow the fixed panel order.",
+      "columns": [
+        "Passage",
+        "Target bytes",
+        "2B-stage NLL",
+        "5B-stage NLL",
+        "6B-stage NLL"
+      ],
+      "rows": [
+        [
+          "1",
+          "230",
+          "323.72519",
+          "305.30551",
+          "311.58945"
+        ],
+        [
+          "2",
+          "249",
+          "261.89737",
+          "244.23941",
+          "243.10150"
+        ],
+        [
+          "3",
+          "249",
+          "253.29486",
+          "242.71109",
+          "245.67278"
+        ],
+        [
+          "4",
+          "260",
+          "271.60602",
+          "251.89497",
+          "245.81136"
+        ],
+        [
+          "5",
+          "272",
+          "301.74219",
+          "284.56259",
+          "287.05042"
+        ],
+        [
+          "6",
+          "253",
+          "260.65289",
+          "245.22649",
+          "244.75916"
+        ],
+        [
+          "7",
+          "240",
+          "288.75528",
+          "265.60620",
+          "268.93811"
+        ],
+        [
+          "8",
+          "246",
+          "407.03775",
+          "380.90057",
+          "392.84189"
+        ],
+        [
+          "9",
+          "217",
+          "190.85028",
+          "190.99440",
+          "191.90033"
+        ],
+        [
+          "10",
+          "250",
+          "319.98499",
+          "300.73056",
+          "303.27975"
+        ],
+        [
+          "11",
+          "235",
+          "271.71481",
+          "258.89880",
+          "252.10104"
+        ],
+        [
+          "12",
+          "255",
+          "267.76428",
+          "256.93094",
+          "255.38480"
+        ],
+        [
+          "Total",
+          "2,956",
+          "3419.02591",
+          "3228.00154",
+          "3242.43057"
+        ]
+      ]
+    },
+    {
+      "table": "B1",
+      "caption": "Results by seed for Table 2. Window loss uses 6,528 targets. The book column uses one continuous pass over the same 145,892 bytes. Assisted hits count matches to the target token sequence on the same 1,283 passages.",
+      "columns": [
+        "Model",
+        "Window loss (nats/token)",
+        "Continuous book BPB",
+        "Assisted hits / 1,283"
+      ],
+      "rows": [
+        [
+          "Omega",
+          "6.2395 / 6.2192 / 6.2392",
+          "3.4238 / 3.4064 / 3.4153",
+          "353 / 337 / 352"
+        ],
+        [
+          "Transformer",
+          "6.2403 / 6.2352 / 6.2471",
+          "3.4276 / 3.4228 / 3.4343",
+          "331 / 314 / 298"
+        ],
+        [
+          "Mamba-2",
+          "6.3337 / 6.3287 / 6.3451",
+          "3.4285 / 3.4161 / 3.4134",
+          "343 / 335 / 348"
+        ],
+        [
+          "RWKV-7",
+          "6.2025 / 6.1993 / 6.2086",
+          "3.3842 / 3.4024 / 3.3616",
+          "369 / 351 / 350"
+        ]
+      ]
+    },
+    {
+      "table": "B2",
+      "caption": "Original and revised Omega at two sizes. At each size, the two versions started from identical weights and used 524,288 training targets. Values are means over three seeds. Window loss is in nats/token. The book and candidate tasks are those of Table 2.",
+      "columns": [
+        "Omega variant",
+        "Parameters",
+        "Window loss",
+        "Book BPB",
+        "State / stream",
+        "Assisted (%)"
+      ],
+      "rows": [
+        [
+          "Original",
+          "2,556,160",
+          "6.9669",
+          "3.7727",
+          "512 B",
+          "16.63"
+        ],
+        [
+          "Revised",
+          "2,556,160",
+          "6.2326",
+          "3.4152",
+          "512 B",
+          "27.07"
+        ],
+        [
+          "Original",
+          "80,037,888",
+          "5.8295",
+          "3.4557",
+          "4 KiB",
+          "30.53"
+        ],
+        [
+          "Revised",
+          "80,037,888",
+          "5.3221",
+          "3.3295",
+          "4 KiB",
+          "29.54"
+        ]
+      ]
+    },
+    {
+      "table": "B3",
+      "caption": "Continuous reading minus resetting every 128 tokens on the same book as Table 2. Each row gives cumulative mean loss differences in nats per token over the same targets, averaged across three seeds. Negative values favor continuous reading.",
+      "columns": [
+        "Targets read",
+        "Omega",
+        "Transformer",
+        "Mamba-2",
+        "RWKV-7"
+      ],
+      "rows": [
+        [
+          "512",
+          "−0.00348",
+          "−0.00005",
+          "−0.00714",
+          "−0.01134"
+        ],
+        [
+          "2,048",
+          "−0.00008",
+          "+0.01446",
+          "−0.01304",
+          "−0.01841"
+        ],
+        [
+          "4,096",
+          "−0.00052",
+          "+0.01531",
+          "−0.01030",
+          "−0.01660"
+        ],
+        [
+          "8,192",
+          "−0.00059",
+          "+0.02592",
+          "−0.01107",
+          "−0.01762"
+        ],
+        [
+          "16,384",
+          "−0.00167",
+          "+0.03551",
+          "−0.01061",
+          "−0.01662"
+        ],
+        [
+          "32,768",
+          "−0.00149",
+          "+0.04043",
+          "−0.00934",
+          "−0.01464"
+        ],
+        [
+          "51,669",
+          "−0.00170",
+          "+0.04272",
+          "−0.00896",
+          "−0.01522"
+        ]
+      ]
+    }
+  ],
+  "section_7_3": {
+    "corpus": "PG-19 training split, screened subset distinct from Table 11",
+    "books": 24,
+    "source_bytes": 8765613,
+    "targets": 3160561,
+    "improved": 24,
+    "bpb_2B": 2.72016,
+    "bpb_10B": 2.33394,
+    "delta_bpb": -0.38622,
+    "paired_ci95_lower": -0.41483,
+    "paired_ci95_upper": -0.35853
+  },
+  "metrics": {
+    "window_and_book": [
+      {
+        "model": "Omega",
+        "trial": 1,
+        "parameters": 2556160,
+        "train_targets": 524288,
+        "new_nats": 6.23947676822461,
+        "all": 2.848417391398075,
+        "story": 2.1141929324973274,
+        "zh": 3.54690296243633,
+        "en": 2.9148506823148432,
+        "continuous": 3.4238296635969405,
+        "reset": 3.424668984252888,
+        "state_bytes": 512,
+        "peak_mib": 55.083984375,
+        "native_hits": 0,
+        "candidate_hits": 353,
+        "n_items": 1283,
+        "candidate_pct": 27.513639906469212,
+        "step1": 847.9471725505947,
+        "step32": 25980.616025460167,
+        "block32": 70664.79424482169,
+        "peak32_mib": 450.0869140625
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "parameters": 2556160,
+        "train_targets": 524288,
+        "new_nats": 6.219157606833523,
+        "all": 2.8391413807909442,
+        "story": 2.1011568807689174,
+        "zh": 3.5398627335461277,
+        "en": 2.9071088711289006,
+        "continuous": 3.4064020477246144,
+        "reset": 3.4070971224090725,
+        "state_bytes": 512,
+        "peak_mib": 55.083984375,
+        "native_hits": 0,
+        "candidate_hits": 337,
+        "n_items": 1283,
+        "candidate_pct": 26.266562743569757,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "parameters": 2556160,
+        "train_targets": 524288,
+        "new_nats": 6.2392346692664145,
+        "all": 2.8483068694891744,
+        "story": 2.116122704768058,
+        "zh": 3.541667100423861,
+        "en": 2.9173903128289402,
+        "continuous": 3.415270531585079,
+        "reset": 3.416335416583084,
+        "state_bytes": 512,
+        "peak_mib": 55.083984375,
+        "native_hits": 0,
+        "candidate_hits": 352,
+        "n_items": 1283,
+        "candidate_pct": 27.435697583788,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "parameters": 2560640,
+        "train_targets": 524288,
+        "new_nats": 6.2403142020225015,
+        "all": 2.848799692844601,
+        "story": 2.1506987713114256,
+        "zh": 3.560094452221328,
+        "en": 2.8699692021940453,
+        "continuous": 3.4276268306683284,
+        "reset": 3.399659414275853,
+        "state_bytes": 105818112,
+        "peak_mib": 184.0078125,
+        "native_hits": 0,
+        "candidate_hits": 331,
+        "n_items": 1283,
+        "candidate_pct": 25.798908807482462,
+        "step1": 321.7095647046699,
+        "step32": 9790.498628656962,
+        "block32": 969421.5661934308,
+        "peak32_mib": 187.89794921875
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "parameters": 2560640,
+        "train_targets": 524288,
+        "new_nats": 6.2351803981959275,
+        "all": 2.846456032206563,
+        "story": 2.148161351800827,
+        "zh": 3.552221683174457,
+        "en": 2.872729252636711,
+        "continuous": 3.4227747491976923,
+        "reset": 3.411692970317841,
+        "state_bytes": 105818112,
+        "peak_mib": 184.0078125,
+        "native_hits": 0,
+        "candidate_hits": 314,
+        "n_items": 1283,
+        "candidate_pct": 24.473889321901794,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "parameters": 2560640,
+        "train_targets": 524288,
+        "new_nats": 6.247126852605017,
+        "all": 2.8519097729236838,
+        "story": 2.155489735332802,
+        "zh": 3.5622760912308777,
+        "en": 2.872330195028785,
+        "continuous": 3.434317095401965,
+        "reset": 3.407879203837253,
+        "state_bytes": 105818112,
+        "peak_mib": 184.0078125,
+        "native_hits": 0,
+        "candidate_hits": 298,
+        "n_items": 1283,
+        "candidate_pct": 23.22681215900234,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "parameters": 2552416,
+        "train_targets": 524288,
+        "new_nats": 6.333732463955861,
+        "all": 2.8914465704354084,
+        "story": 2.182411886337378,
+        "zh": 3.602574459553542,
+        "en": 2.923013533802206,
+        "continuous": 3.4284788641698203,
+        "reset": 3.4374283947392734,
+        "state_bytes": 219136,
+        "peak_mib": 50.95458984375,
+        "native_hits": 0,
+        "candidate_hits": 343,
+        "n_items": 1283,
+        "candidate_pct": 26.734216679657052,
+        "step1": 197.2697861780306,
+        "step32": 6146.222474512965,
+        "block32": 197984.38752468067,
+        "peak32_mib": 326.380859375
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "parameters": 2552416,
+        "train_targets": 524288,
+        "new_nats": 6.328658553627868,
+        "all": 2.8891302521033566,
+        "story": 2.1687462001296622,
+        "zh": 3.6077664602970048,
+        "en": 2.92465168291892,
+        "continuous": 3.416124967355173,
+        "reset": 3.414135280667837,
+        "state_bytes": 219136,
+        "peak_mib": 50.95458984375,
+        "native_hits": 0,
+        "candidate_hits": 335,
+        "n_items": 1283,
+        "candidate_pct": 26.110678098207327,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "parameters": 2552416,
+        "train_targets": 524288,
+        "new_nats": 6.345121877477961,
+        "all": 2.896646013395015,
+        "story": 2.179199749194724,
+        "zh": 3.613793555808102,
+        "en": 2.930738901675277,
+        "continuous": 3.413447689223723,
+        "reset": 3.4202167098911107,
+        "state_bytes": 219136,
+        "peak_mib": 50.95458984375,
+        "native_hits": 0,
+        "candidate_hits": 348,
+        "n_items": 1283,
+        "candidate_pct": 27.123928293063134,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "parameters": 2552960,
+        "train_targets": 524288,
+        "new_nats": 6.202516951639315,
+        "all": 2.8315446650052825,
+        "story": 2.0725709349814396,
+        "zh": 3.57528142982786,
+        "en": 2.880893767542347,
+        "continuous": 3.3841785623058134,
+        "reset": 3.3953477864405284,
+        "state_bytes": 34816,
+        "peak_mib": 50.16748046875,
+        "native_hits": 0,
+        "candidate_hits": 369,
+        "n_items": 1283,
+        "candidate_pct": 28.760717069368667,
+        "step1": 214.5217840425768,
+        "step32": 6238.029562363332,
+        "block32": 54734.332697695536,
+        "peak32_mib": 172.93017578125
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "parameters": 2552960,
+        "train_targets": 524288,
+        "new_nats": 6.199282656645165,
+        "all": 2.8300681594500148,
+        "story": 2.070595641859095,
+        "zh": 3.5720552182162497,
+        "en": 2.8814424194716155,
+        "continuous": 3.4024483880336085,
+        "reset": 3.4017081689882693,
+        "state_bytes": 34816,
+        "peak_mib": 50.16748046875,
+        "native_hits": 0,
+        "candidate_hits": 351,
+        "n_items": 1283,
+        "candidate_pct": 27.35775526110678,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "parameters": 2552960,
+        "train_targets": 524288,
+        "new_nats": 6.208556936188674,
+        "all": 2.8343020111215123,
+        "story": 2.073578052279985,
+        "zh": 3.5773657412206026,
+        "en": 2.885890858095692,
+        "continuous": 3.3616138978007175,
+        "reset": 3.3745104978331315,
+        "state_bytes": 34816,
+        "peak_mib": 50.16748046875,
+        "native_hits": 0,
+        "candidate_hits": 350,
+        "n_items": 1283,
+        "candidate_pct": 27.279812938425565,
+        "step1": null,
+        "step32": null,
+        "block32": null,
+        "peak32_mib": null
+      }
+    ],
+    "concurrency": [
+      {
+        "model": "Omega",
+        "trial": 1,
+        "streams": 1,
+        "step_tokens_per_second": 847.9471725505947,
+        "block_tokens_per_second": 2436.368896823384,
+        "peak_MiB": 54.69189453125
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "streams": 4,
+        "step_tokens_per_second": 3394.5411547787344,
+        "block_tokens_per_second": 10163.12611378415,
+        "peak_MiB": 92.95703125
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "streams": 16,
+        "step_tokens_per_second": 14141.380655993255,
+        "block_tokens_per_second": 40989.18429239492,
+        "peak_MiB": 246.0126953125
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "streams": 32,
+        "step_tokens_per_second": 25980.616025460167,
+        "block_tokens_per_second": 70664.79424482169,
+        "peak_MiB": 450.0869140625
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "streams": 1,
+        "step_tokens_per_second": 321.7095647046699,
+        "block_tokens_per_second": 34408.60221217355,
+        "peak_MiB": 46.333984375
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "streams": 4,
+        "step_tokens_per_second": 1436.336623679898,
+        "block_tokens_per_second": 151019.08384266467,
+        "peak_MiB": 60.03515625
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "streams": 16,
+        "step_tokens_per_second": 5288.939299894467,
+        "block_tokens_per_second": 537659.8143156669,
+        "peak_MiB": 114.83349609375
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "streams": 32,
+        "step_tokens_per_second": 9790.498628656962,
+        "block_tokens_per_second": 969421.5661934308,
+        "peak_MiB": 187.89794921875
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "streams": 1,
+        "step_tokens_per_second": 197.2697861780306,
+        "block_tokens_per_second": 12257.835916013653,
+        "peak_MiB": 50.5625
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "streams": 4,
+        "step_tokens_per_second": 774.609276287033,
+        "block_tokens_per_second": 47869.70466884426,
+        "peak_MiB": 77.0263671875
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "streams": 16,
+        "step_tokens_per_second": 3069.02917999852,
+        "block_tokens_per_second": 172368.808618072,
+        "peak_MiB": 184.47607421875
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "streams": 32,
+        "step_tokens_per_second": 6146.222474512965,
+        "block_tokens_per_second": 197984.38752468067,
+        "peak_MiB": 326.380859375
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "streams": 1,
+        "step_tokens_per_second": 214.5217840425768,
+        "block_tokens_per_second": 2062.5832889971525,
+        "peak_MiB": 45.8369140625
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "streams": 4,
+        "step_tokens_per_second": 848.2731013764262,
+        "block_tokens_per_second": 7180.512761730838,
+        "peak_MiB": 58.1376953125
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "streams": 16,
+        "step_tokens_per_second": 3511.202243936125,
+        "block_tokens_per_second": 28129.433854412066,
+        "peak_MiB": 107.33447265625
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "streams": 32,
+        "step_tokens_per_second": 6238.029562363332,
+        "block_tokens_per_second": 54734.332697695536,
+        "peak_MiB": 172.93017578125
+      }
+    ],
+    "prefixes": [
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 512,
+        "continuous_nats_per_token": 7.163825131719932,
+        "reset_nats_per_token": 7.167702042032033,
+        "delta": -0.003876910312101245,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.9376518100471,
+        "reset_nats_per_token": 6.9376618921378395,
+        "delta": -1.0082090739160776e-05,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.76927536544099,
+        "reset_nats_per_token": 6.769579148884077,
+        "delta": -0.00030378344308701344,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.734019763749529,
+        "reset_nats_per_token": 6.734481356610559,
+        "delta": -0.00046159286102920305,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.729182431679874,
+        "reset_nats_per_token": 6.730556265690211,
+        "delta": -0.0013738340103373048,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.7011848124743665,
+        "reset_nats_per_token": 6.70266019767314,
+        "delta": -0.0014753851987734379,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 1,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.700990974529633,
+        "reset_nats_per_token": 6.702633661430806,
+        "delta": -0.0016426869011727518,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 512,
+        "continuous_nats_per_token": 7.0872935014776886,
+        "reset_nats_per_token": 7.09110814332962,
+        "delta": -0.0038146418519318104,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.912688809636165,
+        "reset_nats_per_token": 6.913381117847166,
+        "delta": -0.0006923082110006362,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.7398839948291425,
+        "reset_nats_per_token": 6.740817078411055,
+        "delta": -0.0009330835819127969,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.706556269942666,
+        "reset_nats_per_token": 6.707326987445413,
+        "delta": -0.0007707175027462654,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.697314027883294,
+        "reset_nats_per_token": 6.698996577908474,
+        "delta": -0.0016825500251798076,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.666626635777902,
+        "reset_nats_per_token": 6.667745656175612,
+        "delta": -0.0011190203977093915,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 2,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.666882298531616,
+        "reset_nats_per_token": 6.668242672628697,
+        "delta": -0.0013603740970813405,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 512,
+        "continuous_nats_per_token": 7.105148031725548,
+        "reset_nats_per_token": 7.1079008200904354,
+        "delta": -0.0027527883648872375,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.945756060173153,
+        "reset_nats_per_token": 6.945297377256793,
+        "delta": 0.00045868291635997593,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.76110358205915,
+        "reset_nats_per_token": 6.761435988344601,
+        "delta": -0.0003324062854517251,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.721592363290256,
+        "reset_nats_per_token": 6.7221384619952005,
+        "delta": -0.0005460987049445976,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.71724429749338,
+        "reset_nats_per_token": 6.719194146027803,
+        "delta": -0.0019498485344229266,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.6841793308203705,
+        "reset_nats_per_token": 6.686054815625539,
+        "delta": -0.0018754848051685258,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Omega",
+        "trial": 3,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.684239362447086,
+        "reset_nats_per_token": 6.686323515416615,
+        "delta": -0.0020841529695285743,
+        "retained_bytes": 512
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 512,
+        "continuous_nats_per_token": 7.080135196330957,
+        "reset_nats_per_token": 7.060695040039718,
+        "delta": 0.019440156291238964,
+        "retained_bytes": 1048576
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.911073837953154,
+        "reset_nats_per_token": 6.88102531034383,
+        "delta": 0.030048527609324083,
+        "retained_bytes": 4194304
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.748617104356526,
+        "reset_nats_per_token": 6.719555828036391,
+        "delta": 0.02906127632013522,
+        "retained_bytes": 8388608
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.725377120877965,
+        "reset_nats_per_token": 6.6877023084889515,
+        "delta": 0.03767481238901382,
+        "retained_bytes": 16777216
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.728706439827874,
+        "reset_nats_per_token": 6.682704937418748,
+        "delta": 0.04600150240912626,
+        "retained_bytes": 33554432
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.709395131817473,
+        "reset_nats_per_token": 6.65727388601681,
+        "delta": 0.05212124580066302,
+        "retained_bytes": 67108864
+      },
+      {
+        "model": "Transformer",
+        "trial": 1,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.708422647473146,
+        "reset_nats_per_token": 6.653685869291837,
+        "delta": 0.05473677818130884,
+        "retained_bytes": 105818112
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 512,
+        "continuous_nats_per_token": 7.035225556232035,
+        "reset_nats_per_token": 7.039743802626617,
+        "delta": -0.004518246394582093,
+        "retained_bytes": 1048576
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.884902415404213,
+        "reset_nats_per_token": 6.883439682831522,
+        "delta": 0.0014627325726905838,
+        "retained_bytes": 4194304
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.732674109858635,
+        "reset_nats_per_token": 6.734139885818877,
+        "delta": -0.0014657759602414444,
+        "retained_bytes": 8388608
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.715733089273272,
+        "reset_nats_per_token": 6.708861107003031,
+        "delta": 0.006871982270240551,
+        "retained_bytes": 16777216
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.72140393184236,
+        "reset_nats_per_token": 6.706160844347323,
+        "delta": 0.015243087495036889,
+        "retained_bytes": 33554432
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.702965856014089,
+        "reset_nats_per_token": 6.683808864122966,
+        "delta": 0.019156991891122743,
+        "retained_bytes": 67108864
+      },
+      {
+        "model": "Transformer",
+        "trial": 2,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.69892633564195,
+        "reset_nats_per_token": 6.677237493745065,
+        "delta": 0.021688841896884803,
+        "retained_bytes": 105818112
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 512,
+        "continuous_nats_per_token": 6.981529514538124,
+        "reset_nats_per_token": 6.9966129284584895,
+        "delta": -0.015083413920365274,
+        "retained_bytes": 1048576
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.891065155432443,
+        "reset_nats_per_token": 6.879206137135043,
+        "delta": 0.011859018297400326,
+        "retained_bytes": 4194304
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.751951877362444,
+        "reset_nats_per_token": 6.733621268394927,
+        "delta": 0.018330608967517037,
+        "retained_bytes": 8388608
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.739685418971931,
+        "reset_nats_per_token": 6.706466341904161,
+        "delta": 0.03321907706776983,
+        "retained_bytes": 16777216
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.746676529166507,
+        "reset_nats_per_token": 6.701399939951443,
+        "delta": 0.04527658921506372,
+        "retained_bytes": 33554432
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.723089748501479,
+        "reset_nats_per_token": 6.673073052518703,
+        "delta": 0.05001669598277658,
+        "retained_bytes": 67108864
+      },
+      {
+        "model": "Transformer",
+        "trial": 3,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.721516582628265,
+        "reset_nats_per_token": 6.669773333060585,
+        "delta": 0.051743249567680394,
+        "retained_bytes": 105818112
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 512,
+        "continuous_nats_per_token": 7.134089606348425,
+        "reset_nats_per_token": 7.145335067762062,
+        "delta": -0.011245461413636804,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.91271194384899,
+        "reset_nats_per_token": 6.9332304189156275,
+        "delta": -0.02051847506663762,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.756446149229305,
+        "reset_nats_per_token": 6.774265497137094,
+        "delta": -0.01781934790778905,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.731291989781312,
+        "reset_nats_per_token": 6.749651402642485,
+        "delta": -0.01835941286117304,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.723479526823212,
+        "reset_nats_per_token": 6.741934003957795,
+        "delta": -0.018454477134582703,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.710442819062791,
+        "reset_nats_per_token": 6.728070316309186,
+        "delta": -0.01762749724639434,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 1,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.710090215478704,
+        "reset_nats_per_token": 6.727605900972584,
+        "delta": -0.01751568549387983,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 512,
+        "continuous_nats_per_token": 7.056516808806919,
+        "reset_nats_per_token": 7.062163058086298,
+        "delta": -0.005646249279379845,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.901066289268783,
+        "reset_nats_per_token": 6.903450398109271,
+        "delta": -0.0023841088404878974,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.739654634799081,
+        "reset_nats_per_token": 6.740202930850501,
+        "delta": -0.0005482960514200386,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.722543051086177,
+        "reset_nats_per_token": 6.72211700254411,
+        "delta": 0.00042604854206729215,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.713058549576999,
+        "reset_nats_per_token": 6.711943233257443,
+        "delta": 0.001115316319555859,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.689216790065984,
+        "reset_nats_per_token": 6.686361155223494,
+        "delta": 0.0028556348424899625,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 2,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.685911632082632,
+        "reset_nats_per_token": 6.682017491940165,
+        "delta": 0.0038941401424672506,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 512,
+        "continuous_nats_per_token": 7.052803419996053,
+        "reset_nats_per_token": 7.057337248930708,
+        "delta": -0.0045338289346545935,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.891138368577231,
+        "reset_nats_per_token": 6.9073599068506155,
+        "delta": -0.016221538273384795,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.732978491956601,
+        "reset_nats_per_token": 6.745510410022689,
+        "delta": -0.01253191806608811,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.705841666633205,
+        "reset_nats_per_token": 6.721116567336139,
+        "delta": -0.015274900702934247,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.700813724817635,
+        "reset_nats_per_token": 6.715297311284303,
+        "delta": -0.014483586466667475,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.680636980634517,
+        "reset_nats_per_token": 6.693891593238732,
+        "delta": -0.013254612604214344,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "Mamba-2",
+        "trial": 3,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.680671763760356,
+        "reset_nats_per_token": 6.693919837074529,
+        "delta": -0.013248073314173325,
+        "retained_bytes": 219136
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 512,
+        "continuous_nats_per_token": 7.123393963323906,
+        "reset_nats_per_token": 7.140096887247637,
+        "delta": -0.01670292392373085,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.870151022143546,
+        "reset_nats_per_token": 6.897092186860391,
+        "delta": -0.02694116471684538,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.692022755079961,
+        "reset_nats_per_token": 6.716864736241405,
+        "delta": -0.024841981161443982,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.655352941437741,
+        "reset_nats_per_token": 6.679309443932652,
+        "delta": -0.023956502494911547,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.649840339845468,
+        "reset_nats_per_token": 6.673385713426796,
+        "delta": -0.023545373581328022,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.624605885661367,
+        "reset_nats_per_token": 6.646843343331966,
+        "delta": -0.022237457670598815,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 1,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.623387326571612,
+        "reset_nats_per_token": 6.645247313040857,
+        "delta": -0.02185998646924503,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 512,
+        "continuous_nats_per_token": 7.063579746638425,
+        "reset_nats_per_token": 7.0686717312783,
+        "delta": -0.005091984639875591,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.885600670662825,
+        "reset_nats_per_token": 6.890656773583032,
+        "delta": -0.005056102920207195,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.719362276111497,
+        "reset_nats_per_token": 6.721666482779256,
+        "delta": -0.00230420666775899,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.687524444396331,
+        "reset_nats_per_token": 6.688959931685531,
+        "delta": -0.0014354872891999548,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.681894403247497,
+        "reset_nats_per_token": 6.6826484197627,
+        "delta": -0.0007540165152022382,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.663518221367667,
+        "reset_nats_per_token": 6.661294936423019,
+        "delta": 0.002223284944648185,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 2,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.659144344103719,
+        "reset_nats_per_token": 6.657695615157087,
+        "delta": 0.0014487289466318387,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 512,
+        "continuous_nats_per_token": 7.035313634900376,
+        "reset_nats_per_token": 7.047547731199302,
+        "delta": -0.012234096298925579,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 2048,
+        "continuous_nats_per_token": 6.84391984238755,
+        "reset_nats_per_token": 6.867153116880218,
+        "delta": -0.023233274492667988,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 4096,
+        "continuous_nats_per_token": 6.663567904128286,
+        "reset_nats_per_token": 6.6862188222839904,
+        "delta": -0.022650918155704858,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 8192,
+        "continuous_nats_per_token": 6.6223068571162,
+        "reset_nats_per_token": 6.6497657093568705,
+        "delta": -0.02745885224067024,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 16384,
+        "continuous_nats_per_token": 6.612174582204716,
+        "reset_nats_per_token": 6.637720886539682,
+        "delta": -0.025546304334966408,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 32768,
+        "continuous_nats_per_token": 6.583262475524407,
+        "reset_nats_per_token": 6.607159524697636,
+        "delta": -0.02389704917322888,
+        "retained_bytes": 34816
+      },
+      {
+        "model": "RWKV-7",
+        "trial": 3,
+        "targets": 51669,
+        "continuous_nats_per_token": 6.579224611703057,
+        "reset_nats_per_token": 6.604465353477733,
+        "delta": -0.025240741774675612,
+        "retained_bytes": 34816
+      }
+    ]
+  }
+}

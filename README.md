@@ -1,5 +1,19 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+## Whole-book prediction and exact recall · 17 December 2026
+
+[Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream](https://doi.org/10.5281/zenodo.25317404) · Technical report 1.3 RC9
+
+**Whole books.** With 2 KiB of history per stream, Omega-1B reduced pooled bits per byte (BPB) from 2.71052 to 2.33277 across 100 PG-19 test books and from 2.72016 to 2.33394 across 24 screened books as continuation training increased from 2B to 10B targets. Loss fell on every book. Both checkpoints used the same hardware and precision for the 24-book comparison. The PG-19 runs used different setups.
+
+**Exact recall.** The later checkpoint completed 1 of 1,283 reserved LAMBADA items exactly. The same answer was possible with the last 32 tokens alone. In a synthetic test with a 4,096-token gap, both variants had to be correct. Native state passed 0/144 pairs and the system with explicit records passed 112/144.
+
+**Matched pilot.** Omega, Transformer, Mamba-2 and RWKV-7 each used about 2.56M parameters and 524,288 training targets per run. At 32 streams, Omega had the highest single-step throughput and Transformer had the highest block throughput. RWKV-7 had the lowest pooled window and single-book BPB. The 512 B end-of-book history belongs to the small Omega model. The 80M comparison covers two Omega variants.
+
+The archive contains all 20 tables, screened book aggregates and numerical trial summaries. The earlier offline toolkit reproduces selected historical results only.
+
+[Results guide](https://github.com/l2694923722-hash/omega-streaming-results/blob/main/omega-benchmarks-2026-12-17.md) · [JSON](https://github.com/l2694923722-hash/omega-streaming-results/blob/main/omega-benchmarks-2026-12-17.json) · [Tables and summaries (ZIP)](https://github.com/l2694923722-hash/omega-streaming-results/raw/main/omega-benchmarks-2026-12-17.zip) · [Paper (PDF)](https://zenodo.org/records/25317404/files/Omega-1B-Tranquillitatis-v1.3-rc9-en.pdf?download=1)
+
 ## Language prediction and factual recall · 15 December 2026
 
 On 177 screened bilingual passages, native loss fell from 1.50292 BPB at 6B to 1.46587 at 10B. The enhanced system reached 1.40690 BPB at the same 10B checkpoint. A separate long-document recall test measured final answers independently of the prediction improvement. Three assisted systems each passed 29/64 groups. This update reports aggregates only. The earlier reproduction toolkit does not recompute these results.
