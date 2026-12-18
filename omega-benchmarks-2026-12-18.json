@@ -1,0 +1,1448 @@
+{
+  "report": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
+  "revision": "1.4 RC2",
+  "doi": "https://doi.org/10.5281/zenodo.25366858",
+  "published": "2026-12-18",
+  "paper_sha256": "0731496061c2a4c6860a0543fe236923abc7baaf701fd030b4a67c3086b2475d",
+  "seeds": [
+    41011,
+    41017,
+    41023
+  ],
+  "targets_per_run": 524288,
+  "primary_documents": 192,
+  "primary_bytes": 37472,
+  "selection_runs_per_family": 28,
+  "tables": [
+    {
+      "num": "1",
+      "body": "Omega-1B training history. Both counts refer to targets predicted during training.",
+      "rows": [
+        [
+          "Checkpoint",
+          "Continuation",
+          "Full-width subtotal",
+          "Evaluation in this report"
+        ],
+        [
+          "Starting checkpoint",
+          "0",
+          "83,912,896",
+          "End of preceding full-width segment"
+        ],
+        [
+          "2B milestone",
+          "2,000,000,000",
+          "2,083,912,896",
+          "Whole books, compression and completion"
+        ],
+        [
+          "5B milestone",
+          "5,000,000,000",
+          "5,083,912,896",
+          "Passages, readouts and inference"
+        ],
+        [
+          "6B milestone",
+          "6,000,000,000",
+          "6,083,912,896",
+          "Passages and agreement tests"
+        ],
+        [
+          "10B milestone",
+          "10,000,000,000",
+          "10,083,912,896",
+          "Whole books, passages and recall"
+        ]
+      ]
+    },
+    {
+      "num": "2",
+      "body": "Results for three seeds, except for timing and the 32-stream peak (one seed). Bold marks the best unrounded values, including ties. GLA denotes gated linear attention. Gated ΔNet denotes Gated DeltaNet.",
+      "rows": [
+        [
+          "Measure",
+          "Omega",
+          "Transformer",
+          "Mamba-2",
+          "RWKV-7",
+          "GLA",
+          "Gated ΔNet"
+        ],
+        [
+          "Parameters",
+          "2,552,960",
+          "2,552,960",
+          "2,552,416",
+          "2,552,960",
+          "2,553,152",
+          "2,553,296"
+        ],
+        [
+          "Loss, nats/token ↓",
+          "5.5212",
+          "5.9960",
+          "5.7880",
+          "5.6082",
+          "5.9659",
+          "5.8528"
+        ],
+        [
+          "Pooled BPB ↓",
+          "2.6121",
+          "2.8367",
+          "2.7383",
+          "2.6532",
+          "2.8225",
+          "2.7689"
+        ],
+        [
+          "Stories, BPB ↓",
+          "1.5605",
+          "1.8288",
+          "1.6511",
+          "1.6031",
+          "1.7771",
+          "1.6691"
+        ],
+        [
+          "Chinese, BPB ↓",
+          "3.9697",
+          "4.1683",
+          "4.1556",
+          "4.0397",
+          "4.2127",
+          "4.2177"
+        ],
+        [
+          "English, BPB ↓",
+          "2.5025",
+          "2.7068",
+          "2.6137",
+          "2.5186",
+          "2.6802",
+          "2.6308"
+        ],
+        [
+          "Prior 192, BPB ↓",
+          "2.5659",
+          "2.7907",
+          "2.6881",
+          "2.6039",
+          "2.7734",
+          "2.7186"
+        ],
+        [
+          "Prior 102, nats/token ↓",
+          "5.1334",
+          "5.7269",
+          "5.4769",
+          "5.2399",
+          "5.6803",
+          "5.5277"
+        ],
+        [
+          "Prior 102, BPB ↓",
+          "2.3435",
+          "2.6144",
+          "2.5003",
+          "2.3921",
+          "2.5932",
+          "2.5235"
+        ],
+        [
+          "Stories, BPB ↓",
+          "1.5538",
+          "1.8106",
+          "1.6465",
+          "1.5841",
+          "1.7671",
+          "1.6612"
+        ],
+        [
+          "Chinese, BPB ↓",
+          "3.0075",
+          "3.3619",
+          "3.2747",
+          "3.1166",
+          "3.3645",
+          "3.3249"
+        ],
+        [
+          "English, BPB ↓",
+          "2.4926",
+          "2.7025",
+          "2.6112",
+          "2.5045",
+          "2.6808",
+          "2.6183"
+        ],
+        [
+          "Continuous, BPB ↓",
+          "3.1908",
+          "3.5724",
+          "3.2569",
+          "3.2045",
+          "3.3576",
+          "3.2929"
+        ],
+        [
+          "Reset every 128, BPB ↓",
+          "3.2130",
+          "3.4678",
+          "3.2732",
+          "3.2273",
+          "3.3712",
+          "3.3001"
+        ],
+        [
+          "Final state per stream ↓",
+          "512 B",
+          "100.9 MiB",
+          "214 KiB",
+          "34 KiB",
+          "16 KiB",
+          "41 KiB"
+        ],
+        [
+          "Book peak, MiB ↓",
+          "50.167",
+          "184.010",
+          "50.986",
+          "50.199",
+          "50.183",
+          "50.209"
+        ],
+        [
+          "Step, 1 stream ↑",
+          "267",
+          "212",
+          "131",
+          "216",
+          "318",
+          "225"
+        ],
+        [
+          "Step, 32 streams ↑",
+          "8,147",
+          "6,683",
+          "3,931",
+          "3,849",
+          "10,279",
+          "6,817"
+        ],
+        [
+          "Block, 32 streams ↑",
+          "491,510",
+          "666,873",
+          "178,495",
+          "37,092",
+          "528,468",
+          "350,862"
+        ],
+        [
+          "32-stream peak, MiB ↓",
+          "172.060",
+          "189.900",
+          "326.412",
+          "174.961",
+          "176.901",
+          "178.465"
+        ],
+        [
+          "Full hits / 3,849 ↑",
+          "0",
+          "0",
+          "1",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "With candidates, % ↑",
+          "27.20",
+          "27.46",
+          "27.93",
+          "28.11",
+          "28.29",
+          "28.35"
+        ]
+      ],
+      "groups": [
+        "A. Model size and new documents  ·  192 windows",
+        "B. Earlier documents  ·  domain rows refer to the 102-window set",
+        "C. Whole book  ·  Devil’s Ford",
+        "D. Forward throughput in tokens/s and peak allocation",
+        "E. LAMBADA  ·  1,283 passages per seed"
+      ]
+    },
+    {
+      "num": "3",
+      "body": "Matched CPU BF16 evaluation. Δ subtracts the preceding milestone.",
+      "rows": [
+        [
+          "Stage",
+          "BPB ↓",
+          "Δ BPB",
+          "Improved"
+        ],
+        [
+          "2B",
+          "1.66868",
+          "—",
+          "—"
+        ],
+        [
+          "5B",
+          "1.57545",
+          "−0.09323",
+          "11/12"
+        ],
+        [
+          "6B",
+          "1.58249",
+          "+0.00704",
+          "5/12"
+        ]
+      ]
+    },
+    {
+      "num": "4",
+      "body": "Carry bytes, shared calibration bytes and matched loss. Both loss columns are BPB.",
+      "rows": [
+        [
+          "Carry B",
+          "Shared B",
+          "Short",
+          "4,096 prefix"
+        ],
+        [
+          "2,048",
+          "0",
+          "1.7180",
+          "1.7702"
+        ],
+        [
+          "1,026",
+          "0",
+          "1.7182",
+          "1.7708"
+        ],
+        [
+          "544",
+          "0",
+          "1.7322",
+          "1.7856"
+        ],
+        [
+          "384",
+          "16,384",
+          "1.7622",
+          "1.8071"
+        ],
+        [
+          "256",
+          "8,192",
+          "1.8545",
+          "1.8849"
+        ],
+        [
+          "128",
+          "4,096",
+          "2.1847",
+          "2.2149"
+        ],
+        [
+          "8",
+          "2,816",
+          "3.4045",
+          "3.4501"
+        ],
+        [
+          "0",
+          "0",
+          "3.9868",
+          "4.0584"
+        ]
+      ]
+    },
+    {
+      "num": "5",
+      "body": "BPB on matched targets within each row.",
+      "rows": [
+        [
+          "Collection",
+          "6B native",
+          "10B native",
+          "10B enhanced"
+        ],
+        [
+          "Three domains",
+          "1.35285",
+          "1.33868",
+          "1.26700"
+        ],
+        [
+          "New bilingual set",
+          "1.53152",
+          "1.48355",
+          "1.43149"
+        ],
+        [
+          "Screened subset",
+          "1.50292",
+          "1.46587",
+          "1.40690"
+        ],
+        [
+          "Book excerpts",
+          "1.57938",
+          "1.51254",
+          "1.48549"
+        ]
+      ]
+    },
+    {
+      "num": "6",
+      "body": "Locked calibration within and across domains.",
+      "rows": [
+        [
+          "Target panel",
+          "Original BPB",
+          "Frequency-only BPB",
+          "Flumen BPB"
+        ],
+        [
+          "PG-19 · 24 books",
+          "1.61200",
+          "1.59852",
+          "1.58522"
+        ],
+        [
+          "RFC · 24 documents",
+          "1.66901",
+          "1.68032",
+          "1.72825"
+        ]
+      ]
+    },
+    {
+      "num": "7",
+      "body": "Digit recovery after 4,096 filler tokens. Counts pool three runs of 40 prompts. Pairs require two correct ten-way choices.",
+      "rows": [
+        [
+          "Model",
+          "Free / 120",
+          "Ten / 120",
+          "Pairs / 60"
+        ],
+        [
+          "Omega",
+          "6",
+          "10",
+          "0"
+        ],
+        [
+          "Transformer",
+          "0",
+          "11",
+          "0"
+        ],
+        [
+          "Mamba-2",
+          "0",
+          "10",
+          "0"
+        ],
+        [
+          "RWKV-7",
+          "2",
+          "12",
+          "0"
+        ],
+        [
+          "GLA",
+          "0",
+          "10",
+          "0"
+        ],
+        [
+          "Gated ΔNet",
+          "0",
+          "12",
+          "0"
+        ]
+      ]
+    },
+    {
+      "num": "8",
+      "body": "Two-entity update and retention errors and group passes.",
+      "rows": [
+        [
+          "System",
+          "Update",
+          "Retention",
+          "Passes"
+        ],
+        [
+          "Reference",
+          "140/256",
+          "24/256",
+          "29/64"
+        ],
+        [
+          "V8.1",
+          "124/256",
+          "10/256",
+          "29/64"
+        ],
+        [
+          "V8.2",
+          "124/256",
+          "10/256",
+          "29/64"
+        ]
+      ]
+    },
+    {
+      "num": "A1",
+      "body": "Per-book summed negative log likelihood in nats. Row numbers follow the fixed panel order.",
+      "rows": [
+        [
+          "Passage",
+          "Target bytes",
+          "2B-stage NLL",
+          "5B-stage NLL",
+          "6B-stage NLL"
+        ],
+        [
+          "1",
+          "230",
+          "323.72519",
+          "305.30551",
+          "311.58945"
+        ],
+        [
+          "2",
+          "249",
+          "261.89737",
+          "244.23941",
+          "243.10150"
+        ],
+        [
+          "3",
+          "249",
+          "253.29486",
+          "242.71109",
+          "245.67278"
+        ],
+        [
+          "4",
+          "260",
+          "271.60602",
+          "251.89497",
+          "245.81136"
+        ],
+        [
+          "5",
+          "272",
+          "301.74219",
+          "284.56259",
+          "287.05042"
+        ],
+        [
+          "6",
+          "253",
+          "260.65289",
+          "245.22649",
+          "244.75916"
+        ],
+        [
+          "7",
+          "240",
+          "288.75528",
+          "265.60620",
+          "268.93811"
+        ],
+        [
+          "8",
+          "246",
+          "407.03775",
+          "380.90057",
+          "392.84189"
+        ],
+        [
+          "9",
+          "217",
+          "190.85028",
+          "190.99440",
+          "191.90033"
+        ],
+        [
+          "10",
+          "250",
+          "319.98499",
+          "300.73056",
+          "303.27975"
+        ],
+        [
+          "11",
+          "235",
+          "271.71481",
+          "258.89880",
+          "252.10104"
+        ],
+        [
+          "12",
+          "255",
+          "267.76428",
+          "256.93094",
+          "255.38480"
+        ],
+        [
+          "Total",
+          "2,956",
+          "3419.02591",
+          "3228.00154",
+          "3242.43057"
+        ]
+      ]
+    },
+    {
+      "num": "9",
+      "body": "Exact answers on matched inputs. The first two scores concern two entities per case. The last two concern six people in a continuous stream. All entries are counts. Groups and streams pass only when every answer is correct.",
+      "rows": [
+        [
+          "History available at prediction",
+          "Questions / 2,592",
+          "Groups / 72",
+          "People / 432",
+          "Streams / 72"
+        ],
+        [
+          "Assisted (R18)",
+          "2,400",
+          "56",
+          "336",
+          "13"
+        ],
+        [
+          "Records disabled",
+          "6",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Budget reassigned",
+          "6",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Native",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "num": "10",
+      "body": "Paired substitutions (144 pairs). State and Scores count changes in the final state and output distribution. TV is total variation distance between distributions. Both counts pairs with two correct answers.",
+      "rows": [
+        [
+          "Condition",
+          "State",
+          "Scores",
+          "Mean TV",
+          "Both"
+        ],
+        [
+          "Assisted",
+          "144",
+          "144",
+          "0.75501",
+          "112"
+        ],
+        [
+          "Disabled",
+          "144",
+          "144",
+          "0.01877",
+          "0"
+        ],
+        [
+          "Reassigned",
+          "144",
+          "144",
+          "0.01845",
+          "0"
+        ],
+        [
+          "Native",
+          "144",
+          "144",
+          "0.01839",
+          "0"
+        ]
+      ]
+    },
+    {
+      "num": "16",
+      "body": "Synchronous decode latency under distinct workloads.",
+      "rows": [
+        [
+          "Workload",
+          "Measurement",
+          "Scope"
+        ],
+        [
+          "1,024 streams, register on",
+          "p50 18.4–18.5 ms",
+          "whole batch step, 12 GB laptop GPU"
+        ],
+        [
+          "8,192 streams, native",
+          "median 135.3 ms",
+          "copied prefill, 16 synchronous steps"
+        ],
+        [
+          "8,192 streams, register on",
+          "median 150.2 ms",
+          "2 KiB model + 2 KiB register/stream"
+        ]
+      ]
+    },
+    {
+      "num": "11",
+      "body": "PG-19 by target count. We sorted books by length after scoring and pooled losses within each quartile. Both checkpoints used 2 KiB of history. The change is 10B minus 2B, in bits per byte.",
+      "rows": [
+        [
+          "Tokens per book",
+          "Source bytes",
+          "2B BPB",
+          "10B BPB",
+          "Change",
+          "Improved"
+        ],
+        [
+          "5,060–53,806",
+          "2,125,883",
+          "3.04060",
+          "2.49293",
+          "−0.54767",
+          "25 / 25"
+        ],
+        [
+          "54,438–104,855",
+          "5,116,095",
+          "2.86407",
+          "2.41165",
+          "−0.45242",
+          "25 / 25"
+        ],
+        [
+          "107,262–171,159",
+          "8,987,579",
+          "2.74006",
+          "2.35974",
+          "−0.38032",
+          "25 / 25"
+        ],
+        [
+          "175,108–1,667,685",
+          "25,059,544",
+          "2.64058",
+          "2.29341",
+          "−0.34718",
+          "25 / 25"
+        ],
+        [
+          "All books",
+          "41,289,101",
+          "2.71052",
+          "2.33277",
+          "−0.37775",
+          "100 / 100"
+        ]
+      ]
+    },
+    {
+      "num": "12",
+      "body": "Development examples at 10B. The last column counts changes in the first prediction relative to full context.",
+      "rows": [
+        [
+          "Context",
+          "Exact word",
+          "Changed first"
+        ],
+        [
+          "Full",
+          "0 / 341",
+          "—"
+        ],
+        [
+          "Last 32 tokens",
+          "0 / 341",
+          "90 / 341"
+        ],
+        [
+          "Replaced prefix",
+          "0 / 340",
+          "93 / 340"
+        ]
+      ]
+    },
+    {
+      "num": "13",
+      "body": "Choice among supplied words. The prefix score excludes word termination. The last two rows use five folds grouped by 297 target forms.",
+      "rows": [
+        [
+          "Selection method",
+          "Correct"
+        ],
+        [
+          "Candidate prefix score",
+          "74 / 341"
+        ],
+        [
+          "Position rule with fallback",
+          "155 / 341"
+        ],
+        [
+          "Context features alone",
+          "181 / 341"
+        ],
+        [
+          "Context and model scores",
+          "183 / 341"
+        ]
+      ]
+    },
+    {
+      "num": "14",
+      "body": "Greedy completion on reserved LAMBADA examples. Counts show exact whole words and correct first target tokens at each checkpoint. The final columns count changes in the first prediction relative to full context at the same checkpoint.",
+      "rows": [
+        [
+          "Context",
+          "Items",
+          "2B word",
+          "10B word",
+          "2B first",
+          "10B first",
+          "2B changed",
+          "10B changed"
+        ],
+        [
+          "Full",
+          "1,283",
+          "0",
+          "1",
+          "5",
+          "4",
+          "—",
+          "—"
+        ],
+        [
+          "Last 32 tokens",
+          "1,283",
+          "0",
+          "1",
+          "4",
+          "2",
+          "246",
+          "295"
+        ],
+        [
+          "Replaced prefix",
+          "1,281",
+          "0",
+          "1",
+          "4",
+          "2",
+          "225",
+          "385"
+        ]
+      ]
+    },
+    {
+      "num": "15",
+      "body": "Negative log likelihood in nats. Token pooling divides total loss by 3,268 tokens. Item weighting averages the 1,283 within-item token means. The last row gives mean total loss per word.",
+      "rows": [
+        [
+          "Unit",
+          "2B",
+          "10B",
+          "Change"
+        ],
+        [
+          "Per token",
+          "5.15590",
+          "5.09378",
+          "−0.06212"
+        ],
+        [
+          "Equal items",
+          "5.54297",
+          "5.48757",
+          "−0.05540"
+        ],
+        [
+          "Per word",
+          "13.13288",
+          "12.97465",
+          "−0.15823"
+        ]
+      ]
+    },
+    {
+      "num": "B1",
+      "body": "The six selected configurations by seed. The document and book columns give pooled BPB. Hits and assisted accuracy use 1,283 passages. Each row describes one trained model.",
+      "rows": [
+        [
+          "Family",
+          "Seed",
+          "New BPB",
+          "Prior 192",
+          "Prior 102",
+          "Continuous",
+          "Reset",
+          "Hits",
+          "Assisted %"
+        ],
+        [
+          "Omega",
+          "41011",
+          "2.61688",
+          "2.57309",
+          "2.34784",
+          "3.20630",
+          "3.23004",
+          "0",
+          "26.81"
+        ],
+        [
+          "",
+          "41017",
+          "2.60545",
+          "2.55536",
+          "2.33754",
+          "3.22549",
+          "3.24519",
+          "0",
+          "26.34"
+        ],
+        [
+          "",
+          "41023",
+          "2.61383",
+          "2.56933",
+          "2.34506",
+          "3.14051",
+          "3.16386",
+          "0",
+          "28.45"
+        ],
+        [
+          "Transformer",
+          "41011",
+          "2.81099",
+          "2.75973",
+          "2.57730",
+          "3.43806",
+          "3.42648",
+          "0",
+          "27.98"
+        ],
+        [
+          "",
+          "41017",
+          "2.85389",
+          "2.80683",
+          "2.64484",
+          "3.72863",
+          "3.52322",
+          "0",
+          "27.75"
+        ],
+        [
+          "",
+          "41023",
+          "2.84517",
+          "2.80550",
+          "2.62110",
+          "3.55037",
+          "3.45372",
+          "0",
+          "26.66"
+        ],
+        [
+          "Mamba-2",
+          "41011",
+          "2.72915",
+          "2.68459",
+          "2.49490",
+          "3.25056",
+          "3.26174",
+          "0",
+          "28.45"
+        ],
+        [
+          "",
+          "41017",
+          "2.74507",
+          "2.69406",
+          "2.50274",
+          "3.23459",
+          "3.25912",
+          "0",
+          "27.36"
+        ],
+        [
+          "",
+          "41023",
+          "2.74065",
+          "2.68561",
+          "2.50327",
+          "3.28563",
+          "3.29879",
+          "1",
+          "27.98"
+        ],
+        [
+          "RWKV-7",
+          "41011",
+          "2.64808",
+          "2.59705",
+          "2.38788",
+          "3.19953",
+          "3.22052",
+          "0",
+          "29.07"
+        ],
+        [
+          "",
+          "41017",
+          "2.66348",
+          "2.61242",
+          "2.39483",
+          "3.24048",
+          "3.25256",
+          "1",
+          "26.11"
+        ],
+        [
+          "",
+          "41023",
+          "2.64804",
+          "2.60209",
+          "2.39358",
+          "3.17362",
+          "3.20876",
+          "1",
+          "29.15"
+        ],
+        [
+          "GLA",
+          "41011",
+          "2.82057",
+          "2.77040",
+          "2.58795",
+          "3.37477",
+          "3.39001",
+          "0",
+          "27.83"
+        ],
+        [
+          "",
+          "41017",
+          "2.82191",
+          "2.77251",
+          "2.59316",
+          "3.34487",
+          "3.35652",
+          "0",
+          "28.53"
+        ],
+        [
+          "",
+          "41023",
+          "2.82487",
+          "2.77715",
+          "2.59836",
+          "3.35314",
+          "3.36693",
+          "0",
+          "28.53"
+        ],
+        [
+          "Gated ΔNet",
+          "41011",
+          "2.76635",
+          "2.71896",
+          "2.52381",
+          "3.26936",
+          "3.27905",
+          "0",
+          "28.76"
+        ],
+        [
+          "",
+          "41017",
+          "2.77517",
+          "2.71922",
+          "2.52919",
+          "3.31523",
+          "3.32103",
+          "0",
+          "27.75"
+        ],
+        [
+          "",
+          "41023",
+          "2.76530",
+          "2.71757",
+          "2.51750",
+          "3.29403",
+          "3.30010",
+          "0",
+          "28.53"
+        ]
+      ]
+    },
+    {
+      "num": "B2",
+      "body": "Primary BPB contrasts, Omega minus each reference. The last column counts documents on which Omega had lower mean loss. The 99% intervals use a Bonferroni correction for the five comparisons.",
+      "rows": [
+        [
+          "Reference",
+          "Difference",
+          "Paired 95% interval",
+          "Paired 99% interval",
+          "Lower / 192"
+        ],
+        [
+          "Transformer",
+          "−0.22463",
+          "[−0.23719, −0.21242]",
+          "[−0.24084, −0.20839]",
+          "189"
+        ],
+        [
+          "Mamba-2",
+          "−0.12623",
+          "[−0.13545, −0.11688]",
+          "[−0.13837, −0.11433]",
+          "189"
+        ],
+        [
+          "RWKV-7",
+          "−0.04115",
+          "[−0.04820, −0.03414]",
+          "[−0.05048, −0.03207]",
+          "157"
+        ],
+        [
+          "GLA",
+          "−0.21040",
+          "[−0.22293, −0.19800]",
+          "[−0.22698, −0.19425]",
+          "191"
+        ],
+        [
+          "Gated ΔNet",
+          "−0.15689",
+          "[−0.16802, −0.14575]",
+          "[−0.17157, −0.14231]",
+          "191"
+        ]
+      ]
+    },
+    {
+      "num": "C4",
+      "body": "Continuous minus reset loss on nested prefixes of Devil’s Ford, in nats/token averaged across seeds. Negative values favor continuous reading. The prefixes overlap.",
+      "rows": [
+        [
+          "Targets",
+          "Omega",
+          "Transformer",
+          "Mamba-2",
+          "RWKV-7",
+          "GLA",
+          "Gated ΔNet"
+        ],
+        [
+          "512",
+          "−0.0097",
+          "+0.0004",
+          "−0.0248",
+          "−0.0358",
+          "−0.0080",
+          "−0.0168"
+        ],
+        [
+          "2,048",
+          "−0.0364",
+          "+0.0807",
+          "−0.0295",
+          "−0.0408",
+          "−0.0276",
+          "−0.0120"
+        ],
+        [
+          "4,096",
+          "−0.0397",
+          "+0.0608",
+          "−0.0324",
+          "−0.0466",
+          "−0.0240",
+          "−0.0123"
+        ],
+        [
+          "8,192",
+          "−0.0441",
+          "+0.0965",
+          "−0.0326",
+          "−0.0479",
+          "−0.0280",
+          "−0.0132"
+        ],
+        [
+          "16,384",
+          "−0.0442",
+          "+0.1667",
+          "−0.0320",
+          "−0.0458",
+          "−0.0283",
+          "−0.0146"
+        ],
+        [
+          "32,768",
+          "−0.0433",
+          "+0.1872",
+          "−0.0315",
+          "−0.0431",
+          "−0.0263",
+          "−0.0141"
+        ],
+        [
+          "51,669",
+          "−0.0436",
+          "+0.2046",
+          "−0.0319",
+          "−0.0445",
+          "−0.0265",
+          "−0.0141"
+        ]
+      ]
+    },
+    {
+      "num": "C1",
+      "body": "Forward tokens/s at four batch sizes, first for one-token steps (left four columns), then for blocks of 128 tokens (right four). All models returned scores for the full vocabulary.",
+      "rows": [
+        [
+          "Family",
+          "Step 1",
+          "Step 4",
+          "Step 16",
+          "Step 32",
+          "Block 1",
+          "Block 4",
+          "Block 16",
+          "Block 32"
+        ],
+        [
+          "Omega",
+          "267",
+          "1,145",
+          "4,824",
+          "8,147",
+          "20,460",
+          "85,387",
+          "295,288",
+          "491,510"
+        ],
+        [
+          "Transformer",
+          "212",
+          "895",
+          "3,469",
+          "6,683",
+          "22,933",
+          "93,490",
+          "163,483",
+          "666,873"
+        ],
+        [
+          "Mamba-2",
+          "131",
+          "527",
+          "2,051",
+          "3,931",
+          "8,532",
+          "32,950",
+          "126,208",
+          "178,495"
+        ],
+        [
+          "RWKV-7",
+          "216",
+          "524",
+          "2,130",
+          "3,849",
+          "2,091",
+          "4,012",
+          "17,326",
+          "37,092"
+        ],
+        [
+          "GLA",
+          "318",
+          "1,507",
+          "5,228",
+          "10,279",
+          "18,609",
+          "74,723",
+          "277,906",
+          "528,468"
+        ],
+        [
+          "Gated ΔNet",
+          "225",
+          "964",
+          "3,189",
+          "6,817",
+          "11,725",
+          "48,195",
+          "109,742",
+          "350,862"
+        ]
+      ]
+    },
+    {
+      "num": "C2",
+      "body": "LAMBADA target-sequence matches, summed over three seeds. Conditions A and B each use 1,283 passages, C uses 1,281. Distinct A counts unique passages matched at least once with the full vocabulary.",
+      "rows": [
+        [
+          "Family",
+          "Full A",
+          "Full B",
+          "Full C",
+          "Lists A",
+          "Lists B",
+          "Lists C",
+          "Distinct A"
+        ],
+        [
+          "Omega",
+          "0",
+          "0",
+          "0",
+          "1047",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "Transformer",
+          "0",
+          "0",
+          "0",
+          "1057",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "Mamba-2",
+          "1",
+          "1",
+          "1",
+          "1075",
+          "0",
+          "3",
+          "1"
+        ],
+        [
+          "RWKV-7",
+          "2",
+          "1",
+          "2",
+          "1082",
+          "0",
+          "3",
+          "1"
+        ],
+        [
+          "GLA",
+          "0",
+          "0",
+          "0",
+          "1089",
+          "0",
+          "4",
+          "0"
+        ],
+        [
+          "Gated ΔNet",
+          "0",
+          "0",
+          "0",
+          "1091",
+          "0",
+          "3",
+          "0"
+        ]
+      ]
+    },
+    {
+      "num": "C3",
+      "body": "Earlier Omega variants. Within each size the variants shared initial weights and saw 524,288 targets. Window loss uses the 102 replay windows. Each entry averages three seeds.",
+      "rows": [
+        [
+          "Omega variant",
+          "Parameters",
+          "Window loss",
+          "Book BPB",
+          "State / stream",
+          "Assisted (%)"
+        ],
+        [
+          "Original",
+          "2,556,160",
+          "6.9669",
+          "3.7727",
+          "512 B",
+          "16.63"
+        ],
+        [
+          "Revised",
+          "2,556,160",
+          "6.2326",
+          "3.4152",
+          "512 B",
+          "27.07"
+        ],
+        [
+          "Original",
+          "80,037,888",
+          "5.8295",
+          "3.4557",
+          "4 KiB",
+          "30.53"
+        ],
+        [
+          "Revised",
+          "80,037,888",
+          "5.3221",
+          "3.3295",
+          "4 KiB",
+          "29.54"
+        ]
+      ]
+    }
+  ]
+}

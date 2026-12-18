@@ -1,5 +1,17 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+## Six small language models on matched training targets · 18 December 2026
+
+[Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream](https://doi.org/10.5281/zenodo.25366858) · Technical report 1.4 RC2
+
+**Prediction.** Each run used about 2.55 million parameters and the same 524,288 targets. On 192 new documents, pooled bits per byte averaged 2.6121 for Omega, 2.6532 for RWKV-7, 2.7383 for Mamba-2, 2.7689 for Gated DeltaNet, 2.8225 for GLA and 2.8367 for the Transformer. The paired Omega minus RWKV-7 difference was −0.04115 BPB (99% interval −0.05048 to −0.03207, conditional on three seeds). Each family received 28 runs in the final search. Earlier search budgets differed.
+
+**State and speed.** Small Omega retained 512 bytes per stream. On one book its mean was 3.1908 BPB, compared with 3.2045 for RWKV-7. In the measured implementations, GLA led one-token throughput and the Transformer led 128-token block throughput at 32 streams.
+
+**Recall.** On 1,283 passages across three seeds, the only three full-vocabulary hits occurred on one passage and survived replacement of earlier context. With external candidate lists, accuracy ranged from 27.20% to 28.35%. The separate Omega-1B evaluation uses 2 KiB per stream.
+
+[Tables and measurements (ZIP)](https://github.com/l2694923722-hash/omega-streaming-results/raw/main/omega-benchmarks-2026-12-18.zip) · [Summary (JSON)](https://github.com/l2694923722-hash/omega-streaming-results/raw/main/omega-benchmarks-2026-12-18.json) · [Paper (PDF)](https://zenodo.org/records/25366858/files/Omega-1B-Tranquillitatis-v1.4-rc2-en.pdf?download=1)
+
 ## Whole-book prediction and exact recall · 17 December 2026
 
 [Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream](https://doi.org/10.5281/zenodo.25317404) · Technical report 1.3 RC9
