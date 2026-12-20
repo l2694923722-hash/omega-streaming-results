@@ -1,8 +1,8 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
-## Streaming motion prediction and object re-association · 18 December 2026
+## Streaming motion prediction and object re-association · 20 December 2026
 
-[Tranquillitatis Beyond Language](https://doi.org/10.5281/zenodo.25372264) · Motion report 1.0 RC3 · [PDF](https://zenodo.org/records/25372264/files/Tranquillitatis-Motion-v1.0-rc3-bw-en.pdf) · [Manuscript, tables and checks](https://zenodo.org/records/25372264/files/Tranquillitatis-Motion-v1.0-rc3-bw-source-and-tables.zip)
+[Tranquillitatis Beyond Language](https://doi.org/10.5281/zenodo.25453662) · Motion report 1.1 · [PDF](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-en.pdf) · [Manuscript, tables and checks](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-source-and-tables.zip)
 
 This companion study measures state per tracked object. At 262,144 records, packing the motion state from 128 to 44 bytes reduced incremental GPU allocation from 32 to 12 MiB. Median update time for 512 tracks rose from 0.718 to 1.291 ms. A separate 128-byte variant with four bytes for box size passed both halves of 96.19% of the aerial re-association pairs. The velocity Kalman baseline with box size passed 96.49%.
 
