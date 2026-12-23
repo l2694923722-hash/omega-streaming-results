@@ -1,5 +1,9 @@
 # Whole-book streaming with 2 KiB of recurrent history
 
+[**arXiv:2612.29956**](https://arxiv.org/abs/2612.29956) · [**Research archive · 九项公开归档**](ARCHIVE.md) · [**S22 on CPU · 开源实现**](https://github.com/l2694923722-hash/tranquillitatis-s22) · [Hugging Face](https://huggingface.co/papers/2612.29956)
+
+Omega-1B uses 2 KiB of recurrent state per stream. The separate S22 reference uses 512 bytes per stream and includes synthetic demo weights. [Run the cross-process test](https://github.com/l2694923722-hash/tranquillitatis-s22/blob/v1.0.0/README.en.md) or [browse the archived measurements](https://zenodo.org/records/25367129).
+
 ## Streaming motion prediction and object re-association · 20 December 2026
 
 [Tranquillitatis Beyond Language](https://doi.org/10.5281/zenodo.25453662) · Motion report 1.1 · [PDF](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-en.pdf) · [Manuscript, tables and checks](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-source-and-tables.zip)
