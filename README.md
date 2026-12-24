@@ -8,6 +8,8 @@ Omega-1B uses 2 KiB of recurrent state per stream. The separate S22 reference us
 
 [**Digit Recall Across 4,096 Tokens with 512 Bytes of State**](papers/Omega-Tide-v1.1.pdf) · Technical report 1.1 · Yide Lin and WhiteMoonsoil Ω-Lab Research Team
 
+[DOI 10.5281/zenodo.25600685](https://doi.org/10.5281/zenodo.25600685) · [Zenodo](https://zenodo.org/records/25600685) · [Hugging Face PDF](https://huggingface.co/datasets/WhiteMoonsoil-OmegaLab/omega-1b-streaming-results/blob/main/Omega-Tide-v1.1.pdf)
+
 Omega Tide scored 2.2381 bits per byte on the shared 192-document panel and 2.3745 on a fresh panel. With 512 bytes of persistent state per language stream, it answered all 40 controlled digit questions correctly in each of three fits after a gap of 4,096 tokens. Greedy completion on LAMBADA remained difficult at 27/3,849. The report compares complete systems. Section 2.5 accounts for additional training and repeated exposure to the same text. The second-generation implementation and weights remain private.
 
 ## Streaming motion prediction and object re-association · 20 December 2026
