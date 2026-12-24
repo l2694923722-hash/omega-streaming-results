@@ -4,6 +4,12 @@
 
 Omega-1B uses 2 KiB of recurrent state per stream. The separate S22 reference uses 512 bytes per stream and includes synthetic demo weights. [Run the cross-process test](https://github.com/l2694923722-hash/tranquillitatis-s22/blob/v1.0.0/README.en.md) or [browse the archived measurements](https://zenodo.org/records/25367129).
 
+## Omega Tide on Tranquillitatis II · 24 December 2026
+
+[**Digit Recall Across 4,096 Tokens with 512 Bytes of State**](papers/Omega-Tide-v1.0.pdf) · Technical report 1.0 · Yide Lin and WhiteMoonsoil Ω-Lab Research Team
+
+Omega Tide scored 2.2381 bits per byte on the shared 192-document panel and 2.3745 on a fresh panel. With 512 bytes of persistent state per language stream, it answered all 40 controlled digit questions correctly in each of three fits after a gap of 4,096 tokens. Greedy completion on LAMBADA remained difficult at 27/3,849. The report compares complete systems. The second-generation implementation and weights remain private.
+
 ## Streaming motion prediction and object re-association · 20 December 2026
 
 [Tranquillitatis Beyond Language](https://doi.org/10.5281/zenodo.25453662) · Motion report 1.1 · [PDF](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-en.pdf) · [Manuscript, tables and checks](https://zenodo.org/records/25453662/files/Tranquillitatis-Motion-v1.1-bw-source-and-tables.zip)
